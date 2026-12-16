@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website consultation | Elevanta Digital</title>
+<link rel="stylesheet" href="/consultation.css"><link rel="canonical" href="https://elevantaweb.com/consultation"><link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<main><p class="brand"><a href="/">Elevanta Digital</a></p><h1>Tell us about your website project.</h1>
+<p>Share what your business needs. If you’re ready to start within 90 days, you can choose a consultation time after submitting.</p>
+<form hidden id="intake">
+<div class="grid"><label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+<label>Business name<input name="business" autocomplete="organization" required maxlength="150"></label>
+<label>Email<input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+<label>City or service area<input name="location" required maxlength="100"></label></div>
+<label>Current website, if you have one<input name="currentSite" maxlength="250"></label>
+<label>When would you like to start?<select required name="timeline"><option value="">Choose a timeline</option><option>Within 30 days</option><option>Within 90 days</option><option>Exploring options</option></select></label>
+<label>What would you like your website to do?<textarea name="goal" required minlength="10" maxlength="2000"></textarea></label>
+<p>We’ll use these details to respond and prepare for your consultation.</p>
+<div id="challenge"></div><button disabled>Continue</button>
+</form><p id="status" role="status">Loading consultation form…</p><a hidden id="book">Choose a consultation time</a>
+</main><script type="module" src="/consultation-intake.js"></script></html>
