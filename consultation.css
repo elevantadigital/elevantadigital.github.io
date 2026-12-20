@@ -26,3 +26,4 @@ button:disabled{opacity:.5;box-shadow:none;cursor:not-allowed}
 [hidden]{display:none!important}
 footer{width:min(760px,calc(100% - 32px));margin:0 auto 50px;font-size:14px;color:var(--dim)}footer a{color:inherit}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.navlink{display:none}}
+/* nav-size-match */@media(max-width:900px){header{top:10px!important;margin-top:10px!important}.nav{padding:6px 6px 6px 16px!important;min-height:0!important}.logo{font-size:17px!important;min-height:40px!important;gap:7px!important}.nav .pill,.nav .navlink{min-height:40px!important;padding:0 16px!important;font-size:14px!important;box-shadow:none!important}}
