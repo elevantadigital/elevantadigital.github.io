@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://elevantaweb.com/</loc></url>
-  <url><loc>https://elevantaweb.com/consultation</loc></url>
-  <url><loc>https://elevantaweb.com/assessment.html</loc></url>
-  <url><loc>https://elevantaweb.com/privacy.html</loc></url>
-  <url><loc>https://elevantaweb.com/terms.html</loc></url>
-  <url><loc>https://elevantaweb.com/portfolio/</loc></url>
+  <url><loc>https://elevantaweb.com/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elevantaweb.com/consultation</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elevantaweb.com/portfolio/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elevantaweb.com/portfolio/apex-shield-roofing/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elevantaweb.com/portfolio/auraglow-med-spa/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elevantaweb.com/portfolio/auraglow-med-spa/treatments.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elevantaweb.com/portfolio/auraglow-med-spa/about.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elevantaweb.com/portfolio/auraglow-med-spa/contact.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elevantaweb.com/portfolio/vanguard-kitchen-bath/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elevantaweb.com/portfolio/solstice-custom-homes/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elevantaweb.com/portfolio/solstice-custom-homes/residences.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elevantaweb.com/portfolio/solstice-custom-homes/process.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elevantaweb.com/portfolio/solstice-custom-homes/workspace.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elevantaweb.com/portfolio/solstice-custom-homes/about.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elevantaweb.com/portfolio/solstice-custom-homes/contact.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elevantaweb.com/terms.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elevantaweb.com/privacy.html</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>
