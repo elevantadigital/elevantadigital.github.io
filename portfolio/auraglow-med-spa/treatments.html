@@ -27,7 +27,44 @@
 .form-status{min-height:1.6em;font-weight:600;margin-top:12px}
 @media(max-width:760px){.req .grid2,.visit-grid{grid-template-columns:1fr}}
 </style>
-<style id="ed-demo-return-style">body .ed-demo-return{box-sizing:border-box;width:100%;padding:0 16px;background:#24352e;color:#fff9ef;border-block:1px solid #65766a;font:600 13px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:0;text-transform:none;text-align:center}body .ed-demo-return-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 20px}body .ed-demo-return a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 2px;color:#fff9ef;background:transparent;border:0;font:inherit;text-decoration:underline;text-underline-offset:3px;white-space:normal}body .ed-demo-return a:focus-visible{outline:3px solid #ffda9b;outline-offset:-3px}body .ed-demo-return a:hover{color:#ffda9b}body .ed-demo-return-foot{margin-top:18px}@media(max-width:360px){body .ed-demo-return-inner{gap:0 12px}body .ed-demo-return{font-size:12px;padding-inline:8px}}</style></head>
+<style id="ed-demo-return-style">body .ed-demo-return{box-sizing:border-box;width:100%;padding:0 16px;background:#24352e;color:#fff9ef;border-block:1px solid #65766a;font:600 13px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:0;text-transform:none;text-align:center}body .ed-demo-return-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 20px}body .ed-demo-return a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 2px;color:#fff9ef;background:transparent;border:0;font:inherit;text-decoration:underline;text-underline-offset:3px;white-space:normal}body .ed-demo-return a:focus-visible{outline:3px solid #ffda9b;outline-offset:-3px}body .ed-demo-return a:hover{color:#ffda9b}body .ed-demo-return-foot{margin-top:18px}@media(max-width:360px){body .ed-demo-return-inner{gap:0 12px}body .ed-demo-return{font-size:12px;padding-inline:8px}}
+/* AuraGlow look: soft luxury editorial */
+:root{--paper:#f7ede8;--white:#fffaf7;--ink:#3a2a30;--muted:#6e5a60;--green:#8a4f5f;--deep:#5e3240;--gold:#a0655a;--line:#e8d3cb;--rose:#f1ddd5}
+body{background:radial-gradient(120% 60% at 50% 0%,#fbefe9 0%,#f7ede8 50%,#f3e3dc 100%)}
+header{position:sticky;top:0;z-index:20;background:#f7ede8e6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;min-height:86px}
+.nav .brand{grid-column:2;grid-row:1;justify-self:center}
+.navlinks{grid-column:1;grid-row:1;justify-self:start;gap:22px}
+.nav>.btn{grid-column:3;grid-row:1;justify-self:end}
+.btn{border-radius:999px;padding:13px 26px;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.hero{padding:40px 0 80px;text-align:center}
+.hero-grid{grid-template-columns:1fr;gap:34px;justify-items:center}
+.hero-copy{order:2;max-width:760px}
+.hero-art{order:1;width:min(440px,80vw);aspect-ratio:3/3.6;border-radius:999px 999px 24px 24px;overflow:hidden;box-shadow:0 40px 80px -40px #5e324066;animation:agfade 1.4s ease both}
+.hero-art svg{width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:clamp(60px,10vw,150px);font-style:italic;letter-spacing:-.06em}
+.hero h1 em{color:var(--green)}
+.hero .lead{margin-inline:auto}.hero-actions{justify-content:center}.micro{text-align:center}
+.art-note{display:none}
+.strip{background:var(--deep);color:#f7ede8}
+.strip span{letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.treatments{gap:22px}
+.treatment{border-radius:200px 200px 22px 22px;padding-top:56px;text-align:center;align-items:center;background:var(--white);border-color:var(--line)}
+.treatment .card-top{justify-content:center;flex-direction:column;gap:10px}
+.treatment .treatment-meta{justify-content:center;gap:16px}
+.section-intro{text-align:center;display:block}.section-intro>p{margin-inline:auto;max-width:560px;text-align:center}
+h2{font-style:italic}
+.why{background:var(--deep);color:#f7ede8}.why .eyebrow{color:#e9b9a8}.why p{color:#ead9d3}
+.metric{border-color:#ffffff2a}.metric strong{color:#f7d4c6}
+.review{border-radius:22px;background:#fffaf7;color:var(--ink)}
+.cta{text-align:center;background:var(--deep)!important;color:#f7ede8}.cta .eyebrow{color:#e9b9a8}.cta p{color:#ead9d3}.cta .btn{background:#f7ede8;color:var(--deep);border-color:#f7ede8}
+.page-hero{text-align:center}.page-hero .lead{margin-inline:auto}
+.visit-grid{text-align:left}
+.req,.visit-card{border-radius:28px}
+@keyframes agfade{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:860px){.nav{grid-template-columns:1fr auto}.nav .brand{grid-column:1;justify-self:start}.nav>.btn{grid-column:2}.navlinks{grid-column:1/-1;grid-row:2;justify-self:center}.nav>.btn{padding:10px 14px;font-size:10px;letter-spacing:.04em}}
+@media(prefers-reduced-motion:reduce){.hero-art{animation:none}}
+</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="ed-demo-return" id="ed-demo-top" aria-label="Return to Elevanta Digital"><div class="ed-demo-return-inner"><a href="/portfolio/">← All concepts</a><a href="/">Elevanta Digital home ↗</a></div></nav>
