@@ -143,6 +143,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .lbl{position:absolute;bottom:14px;z-index:2;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;pointer-events:none}
 .lbl.l{left:14px;background:#fff;color:#333}.lbl.r{right:14px;background:var(--grad);color:#fff}
+.offer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding:12px 16px;border-radius:18px;background:#fff;border:1px solid var(--line);font-size:15px;max-width:560px}
+.offer b{background:var(--grad);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;letter-spacing:.02em}
+.offer.big{max-width:none;margin:26px 0 0;padding:18px 22px;background:var(--ink);color:#fff;border:0;font-size:16px}
 
 /* planner */
 .planner{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
@@ -228,6 +231,7 @@ window.addEventListener('load',()=>{if('requestIdleCallback' in window)requestId
    <p class="lead">Modern, lightning-fast websites for growing businesses, with clear starting prices and a written agreement before any work begins.</p>
    <div class="cta"><button class="pill hot" type="button" data-check>Get a free website check ↗</button><button class="pill line" type="button" data-project="">Start your project</button></div>
    <p class="note">We reply within 1 business day.</p>
+   <p class="offer"><b>Founding client offer</b><span>The first 5 clients get 2 months of Website Care free with any new website.</span></p>
   </div>
   <div class="stack">
    <a class="browser b1" href="/portfolio/auraglow-med-spa/" aria-label="Open the AuraGlow Med Spa concept website"><i><b></b><b></b><b></b></i><img src="assets/shots/auraglow-med-spa.webp" alt="" width="960" height="600"></a>
@@ -290,6 +294,7 @@ window.addEventListener('load',()=>{if('requestIdleCallback' in window)requestId
 <section id="pricing">
  <div class="wrap">
   <div class="rv"><div class="kicker">Simple pricing</div><h2>Clear prices.<br><em>No surprises.</em></h2><p class="sub">Starting prices for every stage. Every project begins with a free conversation and a written agreement.</p></div>
+  <p class="offer big rv"><b>Founding client offer</b><span>The first 5 clients get 2 months of Website Care free ($198 value) with any new website.</span></p>
   <div class="tabs" role="tablist" aria-label="Pricing type">
    <button role="tab" aria-selected="true" aria-controls="p-new" id="t-new">New website</button>
    <button role="tab" aria-selected="false" aria-controls="p-have" id="t-have">I have a website</button>
@@ -309,7 +314,7 @@ window.addEventListener('load',()=>{if('requestIdleCallback' in window)requestId
    <article class="plan"><h3>Website Care</h3><div class="price">$99</div><small>per month</small><p>Keep your site healthy and up to date.</p><ul><li>Availability checks</li><li>Minor fixes and updates</li><li>Up to 45 minutes of edits monthly</li><li>Monthly status summary</li><li>Cancel anytime, 30 days notice</li></ul><button class="pill line" type="button" data-project="">Ask about Care ↗</button></article>
    <article class="plan pop"><h3>Social Media Pack</h3><div class="price">$299</div><small>per month</small><p>Fresh posts for your business every month.</p><ul><li>12 posts a month, up to 2 platforms</li><li>Captions and matching images</li><li>You approve before anything posts</li><li>Delivered ready to post</li><li>Cancel anytime, 30 days notice</li></ul><button class="pill hot" type="button" data-project="">Ask about Social ↗</button></article>
   </div>
-  <p class="terms">Every project starts with a 50% deposit, with the balance due at launch, and a service agreement you sign online. Starting prices in USD, subject to scope and written agreement. Domain, paid hosting, third-party tools, transaction fees, paid testing, applicable taxes and extra features are not included. Timelines are agreed after assessment and are not guarantees. Interactive and Bespoke functionality is subject to technical feasibility and agreed scope; ongoing support is optional. Booking, online store setup and custom business tools are quoted individually.</p>
+  <p class="terms">Every project starts with a 50% deposit, with the balance due at launch, and a service agreement you sign online. Starting prices in USD, subject to scope and written agreement. Domain, paid hosting, third-party tools, transaction fees, paid testing, applicable taxes and extra features are not included. Timelines are agreed after assessment and are not guarantees. Interactive and Bespoke functionality is subject to technical feasibility and agreed scope; ongoing support is optional. Booking, online store setup and custom business tools are quoted individually. Founding client offer: the first 5 clients who sign a new website project receive their first 2 months of Website Care free; the offer ends once 5 spots are filled and has no cash value.</p>
  </div>
 </section>
 
