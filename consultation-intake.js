@@ -5,24 +5,24 @@ const button=form.querySelector('button'), booking=document.getElementById('book
 let token='', widget;
 const say=text=>{status.textContent=text;};
 async function start(){
-  const response=await fetch(STUDIO+'/api/consultation-intake',{cache:'no-store'});
-  const config=await response.json();
-  if(!config.ready)throw Error('The consultation form is temporarily unavailable.');
-  const script=document.createElement('script');
-  script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-  await new Promise((resolve,reject)=>{
+  // Load the security check and the Studio settings at the same time, while the visitor types.
+  const turnstileReady=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async=true;
     script.onload=resolve;
-    script.onerror=()=>reject(Error('Verification could not load.'));
+    script.onerror=()=>reject(Error('Verification could not load. Please reload the page.'));
     document.head.append(script);
   });
-  form.hidden=false;
+  const configReady=fetch(STUDIO+'/api/consultation-intake',{cache:'no-store'}).then(r=>r.json());
+  const [config]=await Promise.all([configReady,turnstileReady]);
+  if(!config.ready){form.hidden=true;throw Error('The consultation form is temporarily unavailable. Please email hello@elevantaweb.com.');}
   widget=globalThis.turnstile.render('#challenge',{
     sitekey:config.sitekey,action:'consultation',
-    callback:value=>{token=value;button.disabled=false;},
+    callback:value=>{token=value;button.disabled=false;say('');},
     'expired-callback':()=>{token='';button.disabled=true;},
     'error-callback':()=>{token='';button.disabled=true;say('Reload the page to retry verification.');}
   });
-  say('');
 }
 form.onsubmit=async event=>{
   event.preventDefault();
