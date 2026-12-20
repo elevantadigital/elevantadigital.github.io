@@ -17,7 +17,7 @@ https://elevantadigital.github.io
 
 ## Contact
 
-elevantadigital.business@gmail.com
+hello@elevantaweb.com
 
 ## Service Area
 
