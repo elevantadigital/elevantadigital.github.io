@@ -15,18 +15,18 @@ h1,h2,h3,.big{font-family:"SF Pro Display","Segoe UI",system-ui,-apple-system,sa
 :focus-visible{outline:3px solid var(--violet);outline-offset:3px}
 /* nav */
 header{position:fixed;inset:12px 0 auto;z-index:50}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;background:#0d0c12d9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;border-radius:999px;border:1px solid #ffffff1f}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;background:#ffffffc7;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);color:var(--ink);border-radius:999px;border:1px solid #0d0c1214;box-shadow:0 10px 30px -18px #0d0c1240}
 .logo{display:inline-flex;align-items:center;gap:9px;font:600 20px/1 Georgia,serif;letter-spacing:-.03em;text-decoration:none;min-height:44px}
-.logo .mark{color:var(--sun);display:inline-block;animation:spin 14s linear infinite}
+.logo .mark{color:#ff8a1f;display:inline-block;animation:spin 14s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .links{display:flex;gap:6px;align-items:center}
-.links a{font-size:14px;text-decoration:none;padding:10px 14px;border-radius:999px;opacity:.85}.links a:hover{background:#ffffff14;opacity:1}
+.links a{font-size:14px;text-decoration:none;padding:10px 14px;border-radius:999px;opacity:.85}.links a:hover{background:#0d0c120d;opacity:1}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s,box-shadow .2s}
 .pill:hover{transform:translateY(-2px)}
 .pill.hot{background:var(--hot);color:#fff;box-shadow:0 12px 30px -12px var(--hot)}
 .pill.dark{background:var(--ink);color:#fff}
 .pill.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
-.menu{display:none;background:#ffffff14;color:#fff;border:0;border-radius:999px;min-height:44px;padding:0 18px}
+.menu{display:none;background:#0d0c120d;color:var(--ink);border:0;border-radius:999px;min-height:44px;padding:0 18px}
 /* hero */
 .hero{position:relative;padding:150px 0 80px;overflow:hidden}
 .blob{position:absolute;width:720px;height:720px;right:-220px;top:-160px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffb23f,#ff4f1f 45%,#6b4dff 80%);filter:blur(90px);opacity:.38;animation:drift 18s ease-in-out infinite alternate;pointer-events:none}
@@ -180,8 +180,9 @@ dialog h2{font-size:40px;margin:0 0 10px}dialog label{display:flex;align-items:c
 .js .rv.in{opacity:1;transform:none}
 /* phone */
 @media(max-width:900px){
- .links{display:none}.menu{display:block}
- .links.open{display:grid;position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--ink);border-radius:24px;padding:12px}
+ .links{display:none}.menu{display:block;min-height:40px;padding:0 14px;font-size:14px}
+ header{inset:10px 0 auto}.nav{padding:6px 6px 6px 16px}.logo{font-size:17px;min-height:40px;gap:7px}
+ .links.open{display:grid;position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border:1px solid var(--line);box-shadow:0 20px 40px -24px #0d0c1266;border-radius:24px;padding:12px}
  .hero{padding:120px 0 50px}.hero-grid{grid-template-columns:1fr}
  .stack{height:340px;margin-top:10px}.browser{width:74%}.b2{top:80px}.chip{font-size:12px;padding:10px 12px}.chip b{font-size:20px}
  .trust{grid-template-columns:1fr 1fr}
