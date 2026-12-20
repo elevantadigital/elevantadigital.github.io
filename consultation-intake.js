@@ -23,6 +23,7 @@ async function start(){
     'expired-callback':()=>{token='';button.disabled=true;},
     'error-callback':()=>{token='';button.disabled=true;say('Reload the page to retry verification.');}
   });
+  if(!token)say('');
 }
 form.onsubmit=async event=>{
   event.preventDefault();
