@@ -1,9 +1,202 @@
-<!DOCTYPE html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web Design &amp; Software in Indio | Elevanta Digital</title>
+<style>
+:root{--ink:#0d0c12;--ink2:#1a1822;--paper:#f6f4ef;--white:#fff;--line:#e3dfd6;--dim:#5d5866;--hot:#d93d0b;--hotbright:#ff4f1f;--sun:#ffb23f;--violet:#6b4dff;--grad:linear-gradient(100deg,var(--hotbright),var(--sun) 50%,var(--violet))}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+html,body{overflow-x:clip}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "SF Pro Text","Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.wrap{width:min(1200px,calc(100% - 40px));margin:auto}
+h1,h2,h3,.big{font-family:"SF Pro Display","Segoe UI",system-ui,-apple-system,sans-serif;font-weight:800;letter-spacing:-.045em;line-height:.95;margin:0}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;z-index:99;background:#fff;padding:10px}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+/* nav */
+header{position:fixed;inset:12px 0 auto;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;background:#0d0c12d9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;border-radius:999px;border:1px solid #ffffff1f}
+.logo{display:inline-flex;align-items:center;gap:9px;font:600 20px/1 Georgia,serif;letter-spacing:-.03em;text-decoration:none;min-height:44px}
+.logo .mark{color:var(--sun);display:inline-block;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.links{display:flex;gap:6px;align-items:center}
+.links a{font-size:14px;text-decoration:none;padding:10px 14px;border-radius:999px;opacity:.85}.links a:hover{background:#ffffff14;opacity:1}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.pill:hover{transform:translateY(-2px)}
+.pill.hot{background:var(--hot);color:#fff;box-shadow:0 12px 30px -12px var(--hot)}
+.pill.dark{background:var(--ink);color:#fff}
+.pill.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.menu{display:none;background:#ffffff14;color:#fff;border:0;border-radius:999px;min-height:44px;padding:0 18px}
+/* hero */
+.hero{position:relative;padding:150px 0 80px;overflow:hidden}
+.blob{position:absolute;width:720px;height:720px;right:-220px;top:-160px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffb23f,#ff4f1f 45%,#6b4dff 80%);filter:blur(90px);opacity:.38;animation:drift 18s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(-120px,80px) scale(1.15)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.tag{display:inline-flex;max-width:100%;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #22c55e33;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #22c55e00}}
+h1{font-size:clamp(54px,8.6vw,128px);margin:22px 0 22px}
+.swap{display:inline-grid;vertical-align:top}
+.swap span{grid-area:1/1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translateY(40%);animation:swap 9s infinite}
+.swap span:nth-child(2){animation-delay:3s}.swap span:nth-child(3){animation-delay:6s}
+@keyframes swap{0%{opacity:0;transform:translateY(40%)}5%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-40%)}}
+.lead{font-size:20px;color:var(--dim);max-width:520px;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.note{font-size:14px;color:var(--dim);margin-top:16px}
+/* browser stack */
+.stack{position:relative;height:520px}
+.browser{position:absolute;background:#fff;border-radius:16px;box-shadow:0 40px 80px -30px #0d0c1266,0 0 0 1px #0d0c1214;overflow:hidden;width:78%}
+.browser i{display:flex;gap:6px;padding:10px 12px;background:#f1efe9;font-style:normal}.browser i b{width:9px;height:9px;border-radius:50%;background:#d8d3c9}
+.browser img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.b1{left:0;top:30px;transform:rotate(-5deg);animation:float 7s ease-in-out infinite}
+.b2{right:0;top:150px;transform:rotate(4deg);animation:float 8s ease-in-out -2s infinite;z-index:2}
+.b3{left:9%;bottom:0;transform:rotate(-1deg);animation:float 9s ease-in-out -4s infinite;z-index:3}
+@keyframes float{50%{translate:0 -14px}}
+a.browser{display:block;cursor:pointer;transition:box-shadow .3s}a.browser:hover{box-shadow:0 50px 90px -30px #0d0c1288,0 0 0 2px var(--violet)}
+.chip{position:absolute;z-index:4;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:13px;font-weight:600;box-shadow:0 20px 40px -20px #000}
+.chip b{display:block;font-size:26px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.c1{right:2%;top:0}.c2{left:-2%;bottom:60px;background:#fff;color:var(--ink)}
+/* ticker */
+.ticker{background:#fff;color:var(--ink);overflow:hidden;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:10px 0}
+.track{display:flex;gap:40px;width:max-content;animation:tick 32s linear infinite;font:800 clamp(22px,3vw,34px)/1 "SF Pro Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.track span:nth-child(even){background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:110px 0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#c2410c}
+h2{font-size:clamp(42px,6.4vw,92px);margin:14px 0 18px}
+h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:19px;color:var(--dim);max-width:620px}
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:40px 0 0}
+.trust div{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
+.trust b{display:block;font:800 40px/1 "SF Pro Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.04em;margin-bottom:6px}
+.trust span{font-size:14px;color:var(--dim)}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:44px}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -35px #0d0c1288}
+.card h3{font-size:30px;margin:14px 0 10px}.card p{color:var(--dim);margin:0}
+.card .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:var(--paper)}
+.w3{grid-column:span 3}.w2{grid-column:span 2}.w4{grid-column:span 4}
+.card.dark{background:var(--ink);color:#fff;border-color:var(--ink)}.card.dark p{color:#bdb8c6}.card.dark .ico{background:#ffffff14}
+.card.grad{background:var(--grad);color:#fff;border:0}.card.grad p{color:#fff}.card.grad .ico{background:#ffffff33}
+.card .ring{position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:30px solid #ffffff10}
+/* work */
+.work{background:var(--ink);color:#fff;border-radius:44px;margin:0 12px}
+.work .sub{color:#bdb8c6}.work .kicker{color:var(--sun)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(560px,82%);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:44px 20px 10px;margin:0 -20px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.shot{scroll-snap-align:start;text-decoration:none}
+.shot .browser{position:relative;width:100%;transition:transform .4s}.shot:hover .browser{transform:translateY(-8px) rotate(-1deg)}
+.shot h3{font-size:28px;margin:18px 0 4px}.shot p{margin:0;color:#bdb8c6;font-size:15px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#ffffff14;margin-top:10px}
+.fine{font-size:13px;color:#9d97a8;margin-top:20px}
+/* pricing */
+.tabs{display:inline-flex;gap:4px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:999px;margin-top:30px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:0 20px;min-height:46px;font-weight:700;color:var(--dim)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.plans[hidden]{display:none}
+.plan{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px}
+.plan h3{font-size:26px}.plan .price{font:800 50px/1 "SF Pro Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.045em;margin:16px 0 4px}
+.plan small{color:var(--dim);font-size:13px}.plan p{color:var(--dim);margin:12px 0}
+.plan ul{list-style:none;padding:0;margin:6px 0 24px;flex:1}.plan li{padding:7px 0 7px 28px;position:relative;font-size:15px;border-top:1px solid var(--line)}
+.plan li:before{content:'✓';position:absolute;left:4px;color:var(--hot);font-weight:800}
+.plan.pop{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-10px)}
+.plan.pop p,.plan.pop small{color:#bdb8c6}.plan.pop li{border-color:#ffffff1a}.plan.pop li:before{color:var(--sun)}
+.plan.pop .price{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.flag{align-self:flex-start;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--grad);color:#fff;margin-bottom:10px}
+.plans.two{grid-template-columns:repeat(2,minmax(0,420px))}
+.terms{font-size:13px;color:var(--dim);margin-top:26px;max-width:900px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px}
+.step:before{counter-increment:s;content:'0' counter(s);font:800 64px/1 "SF Pro Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.05em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-size:26px;margin:16px 0 8px}.step p{color:var(--dim);margin:0}
+/* final */
+.final{padding:40px 0 110px}
+.final .box{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:44px;padding:clamp(40px,7vw,90px);text-align:center}
+.final .box:before{content:'';position:absolute;inset:auto -10% -60% -10%;height:120%;background:radial-gradient(closest-side,#ff4f1f88,#6b4dff44,transparent);filter:blur(30px);animation:drift 14s ease-in-out infinite alternate}
+.final .box>*{position:relative}
+.final h2{font-size:clamp(44px,7vw,104px)}.final p{color:#cfcad8;max-width:560px;margin:0 auto 30px;font-size:19px}
+.final .cta{justify-content:center}.final .pill.line{color:#fff}
+footer{padding:30px 0 50px;font-size:14px;color:var(--dim)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Web Design &amp; Software in Indio | Elevanta Digital</title><link as="image" fetchpriority="high" href="https://elevantaweb.com/elevanta-hero.jpg" rel="preload"/><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f8f2e8;color:#28231e;font:16px/1.65 system-ui,sans-serif}a{color:inherit}button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #794325;outline-offset:4px}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}.skip{position:absolute;top:-100px;left:10px;background:white;color:black;padding:10px;z-index:10}.skip:focus{top:10px}header{background:#29221d;color:#fff7ec}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px}.logo{font:29px Georgia,serif;letter-spacing:-.04em;text-decoration:none}.mark{color:#efbb91;margin-right:9px}.links{display:flex;align-items:center;gap:20px}.links a{font-size:12px;text-transform:uppercase;font-weight:750;text-decoration:none}.menu{display:none}.hero{position:relative;isolation:isolate;display:grid;place-items:center;min-height: min(760px,90svh);text-align:center;background:#29221d;color:#fff7ec;overflow:hidden}.hero:before{content:'';position:absolute;inset:0;z-index:-2;background:url('https://elevantaweb.com/elevanta-hero.jpg') center/cover}.hero:after{content:'';position:absolute;inset:0;z-index:-1;background:#201811d0}.hero-content{padding:80px 0}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.18em;text-transform:uppercase;color:#794325}.hero .eyebrow,.portfolio .eyebrow,.contact .eyebrow{color:#f2c7a3}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.12}h1{font-size:clamp(46px,8vw,108px);letter-spacing:-.06em;margin:24px 0}h1 em{color:#f3c69d}h2{font-size:clamp(38px,5vw,65px);letter-spacing:-.045em;margin:12px 0 20px}h3{font-size:27px;margin:16px 0 8px}.lead{max-width:650px;margin:auto;font-size:18px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.hero .actions,.contact .actions{justify-content:center}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;background:#794325;border:1px solid #794325;color:white;text-decoration:none;font-size:13px;font-weight:750;text-transform:uppercase;cursor:pointer;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.ghost{background:transparent;border-color:currentColor;color:inherit}.section{padding:90px 0}.intro{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.muted,.service p,.price-card p{color:#554a42}.services{background:#eee5d9}.three,.work,.price-grid,.steps{display:grid;gap:20px;margin-top:32px;grid-template-columns:repeat(3,minmax(0,1fr))}.service{border-top:1px solid #9c8069;padding:24px 8px}.num{color:#794325;font:italic 24px Georgia}.portfolio{background:#273b30;color:#f9f3e8}.portfolio .muted{color:#d0d9d1}.work{grid-template-columns:repeat(2,minmax(0,1fr))}.work a{text-decoration:none}.work img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.work p{color:#d0d9d1}.price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.price-card{background:#fffaf3;border:1px solid #ded0c1;padding:28px;display:flex;flex-direction:column}.price-card ul{flex:1;padding-left:20px}.price{font:44px Georgia}.price small{font:13px system-ui}.fine{font-size:13px}.process{background:#e8ddcf}.step{border-top:1px solid #ab937f;padding-top:16px}.faq{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);gap:24px}.faq button{display:block;width:100%;text-align:left;padding:15px 0;background:none;border:0;border-bottom:1px solid #ab937f;color:#28231e;cursor:pointer;font-weight:700}.faq button[aria-selected=true]{color:#794325}.answer{min-height:240px;padding:24px;background:#fffaf3;border:1px solid #ded0c1}.contact{background:#342b25;color:#fff5e9;text-align:center}.contact p{max-width:660px;margin:15px auto}footer{background:#241e1a;color:#f2e4d7;padding:28px 0;font-size:13px;overflow-wrap:anywhere}dialog{width:min(650px,calc(100% - 24px));max-height:90svh;overflow:auto;background:#fffaf3;color:#28231e;border:1px solid #ab937f;padding:24px}dialog::backdrop{background:#201811bb}label{display:block;font-weight:650;margin:10px 0}input:not([type=checkbox]),select,textarea{display:block;width:100%;padding:10px;border:1px solid #887363;background:white;color:#28231e}textarea{min-height:90px}.status{min-height:4em}.close{float:right;background:transparent;color:#28231e;border:1px solid #887363;min-height:44px;cursor:pointer}.preview{font-size:12px;text-align:center;background:#e8ddcf;padding:6px;color:#503b2e}@media(max-width:850px){.menu{display:block;background:transparent;color:white;border:1px solid #eac5a2;padding:10px;min-height:44px}.nav{position:relative}.links{display:none;position:absolute;top:100%;right:0;z-index:5;background:#29221d;padding:20px;width:min(280px,100%)}.links.open{display:grid}.links a{padding:8px}.intro,.three,.steps,.faq{grid-template-columns:1fr;gap:16px}.section{padding:65px 0}.hero{min-height:620px}.logo{font-size:23px}.answer{min-height:0}}@media(max-width:520px){.work,.price-grid{grid-template-columns:1fr}.hero-content{padding:65px 0}.price-card{padding:22px}.hero .actions .btn{width:100%}.answer{min-height:0}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-.filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.filter button{min-height:48px;padding:8px 16px;background:#273b30;color:#fff;border:1px solid #e4ac80;cursor:pointer}.filter button[aria-pressed=true]{background:#f8f2e8;color:#273b30}.work article[hidden]{display:none}.planner{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:32px 0}.planner fieldset{border:1px solid #887363;margin:20px 0;padding:16px}.planner fieldset label{min-height:48px;display:flex;align-items:center;gap:10px}.estimate{background:#fffaf3;padding:24px;border:1px solid #887363;min-height:310px}.estimate .eyebrow{color:#794325}.compare table{width:100%;border-collapse:collapse;table-layout:fixed}.compare th,.compare td{padding:12px 6px;border-bottom:1px solid #887363;text-align:left;overflow-wrap:anywhere}.compare caption{text-align:left;margin-bottom:12px}.btn,.close,.menu{min-height:48px} @media(max-width:700px){.planner{grid-template-columns:1fr}.compare{font-size:14px}}
-.links a{display:inline-flex;align-items:center;min-height:48px}.logo{display:inline-flex;align-items:center;min-height:48px}.faq button{min-height:48px}.planner select,dialog input:not([type=checkbox]),dialog select{min-height:48px}dialog#check label{min-height:48px;display:flex;align-items:center;gap:12px}input[type=checkbox]{width:22px;height:22px;flex-shrink:0;accent-color:#794325}.hero :focus-visible,.portfolio :focus-visible,header :focus-visible,.contact :focus-visible{outline-color:#f2c7a3}.nav .logo{min-width:0;overflow-wrap:anywhere}.work img{aspect-ratio:var(--image-ratio,16/9)}.compare{overflow-wrap:anywhere}.estimate{min-width:0}.answer[hidden]{display:none}.menu{min-width:48px}@media(max-width:360px){.wrap{width:calc(100% - 28px)}.nav{gap:10px}.logo{font-size:20px}.hero h1{font-size:42px}.price{font-size:38px}}
-input::placeholder,textarea::placeholder{color:#554a42;opacity:1}.logo .mark{flex:none}.close{min-width:48px}.btn:focus-visible{outline-offset:3px}.skip:focus-visible{outline:3px solid #794325}.price-card .fine{color:#554a42}.filter button:focus-visible{outline-color:#f2c7a3}.work img{background:#273b30}.work article{min-width:0}.status{overflow-wrap:anywhere}.reply-note{margin-top:14px;font-size:.95rem;opacity:.85}</style><meta content="Explore Elevanta Digital’s custom websites, interactive design and business software for Indio and Coachella Valley businesses. Plan your next project today." name="description"/><link rel="canonical" href="https://elevantaweb.com/"><link rel="icon" type="image/png" sizes="64x64" href="/favicon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="Elevanta Digital"><meta property="og:url" content="https://elevantaweb.com/"><meta property="og:title" content="Web Design &amp; Software in Indio | Elevanta Digital"><meta property="og:description" content="Custom websites, interactive design and business software for Indio and Coachella Valley businesses."><script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Elevanta Digital","url":"https://elevantaweb.com/","email":"elevantadigital.business@gmail.com","areaServed":[{"@type":"City","name":"Indio"},{"@type":"Place","name":"Coachella Valley"}]}</script><script>
+/* before/after */
+.ba{position:relative;margin-top:44px;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -40px #0d0c1288;border:1px solid var(--line);aspect-ratio:16/9;background:#fff;user-select:none}
+.ba .side{position:absolute;inset:0;padding:clamp(14px,3vw,40px)}
+.old{background:#dcdcdc;font-family:"Times New Roman",serif;color:#222}
+.old .ohd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;background:#3b5a7a;color:#fff;padding:8px 12px;font-size:clamp(10px,1.6vw,18px)}.old .ohd span{font-size:clamp(8px,1.1vw,13px);opacity:.9}.old .oban{background:#fff;border:1px solid #999;margin:10px 0;padding:10px;font-size:clamp(10px,1.4vw,16px);line-height:1.4}.old .bar{background:#003399;color:#ff0;padding:6px 10px;font-size:clamp(12px,2vw,22px);font-weight:bold}
+.old .mq{background:#ffffcc;border:1px dashed #c00;color:#c00;margin:10px 0;padding:4px;font-size:clamp(10px,1.5vw,16px)}
+.old .row{display:flex;gap:10px}.old .row div{flex:1;background:#fff;border:2px outset #aaa;padding:8px;font-size:clamp(9px,1.4vw,15px)}
+.old u{color:#00e}.old .ctr{font-family:monospace;background:#000;color:#0f0;display:inline-block;padding:2px 6px;margin-top:10px;font-size:clamp(9px,1.3vw,14px)}
+.new{background:var(--ink);color:#fff;clip-path:inset(0 0 0 var(--pos,50%))}
+.new .nb{display:flex;justify-content:space-between;align-items:center;font-size:clamp(10px,1.4vw,15px);opacity:.85}
+.new{text-align:right}.new>*:not(.glow){position:relative;z-index:1}.new .nb{flex-direction:row-reverse}.new .nh{margin-left:auto;font:800 clamp(24px,5vw,68px)/.95 "SF Pro Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.045em;margin:clamp(14px,4vw,50px) 0 clamp(10px,2vw,20px) auto;max-width:70%;text-align:right}
+.new .nh em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.new .np{display:inline-block;background:var(--hot);border-radius:999px;padding:clamp(6px,1vw,12px) clamp(12px,2vw,24px);font-weight:700;font-size:clamp(10px,1.4vw,16px)}
+.new .glow{position:absolute;right:-15%;bottom:-35%;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#ff4f1f99,#6b4dff55,transparent)}
+.handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:4px;margin-left:-2px;background:#fff;pointer-events:none;box-shadow:0 0 20px #0008}
+.handle:after{content:'⟷';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:22px;font-weight:800;box-shadow:0 10px 30px -8px #000a}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.lbl{position:absolute;bottom:14px;z-index:2;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;pointer-events:none}
+.lbl.l{left:14px;background:#fff;color:#333}.lbl.r{right:14px;background:var(--grad);color:#fff}
+.offer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding:12px 16px;border-radius:18px;background:#fff;border:1px solid var(--line);font-size:15px;max-width:560px}
+.offer b{background:var(--grad);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;letter-spacing:.02em}
+.offer.big{max-width:none;margin:26px 0 0;padding:18px 22px;background:var(--ink);color:#fff;border:0;font-size:16px}
+
+/* planner */
+.planner{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.pbox{background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px}
+.pbox.dark{background:var(--ink);color:#fff;border-color:var(--ink);display:flex;flex-direction:column;align-items:flex-start}
+.pbox.dark p{color:#cfcad8}
+.pbox label{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:600}
+.pbox select{display:block;width:100%;min-height:52px;margin-top:6px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font:inherit;color:var(--ink)}
+.pbox fieldset{border:0;padding:0;margin:20px 0 0}.pbox legend{font-weight:800;margin-bottom:6px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--hot);flex:none}
+.est{font:800 clamp(56px,8vw,96px)/1 "SF Pro Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.05em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:16px 0 8px}
+.small{font-size:13px;color:var(--dim)}.final .small{color:#9d97a8;margin-top:22px}.final .small a{color:#fff}
+/* faq */
+.faqwrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+.qa{background:#fff;border:1px solid var(--line);border-radius:20px;margin-bottom:10px;overflow:hidden}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:60px;padding:14px 22px;font-weight:700;font-size:17px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:after{content:'+';flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--paper);font-size:20px;transition:transform .3s}
+.qa[open] summary:after{transform:rotate(45deg);background:var(--hot);color:#fff}
+.qa p{margin:0;padding:0 22px 20px;color:var(--dim)}
+/* dialog */
+dialog{width:min(560px,calc(100% - 24px));border:0;border-radius:28px;padding:30px;background:#fff;color:var(--ink);box-shadow:0 40px 100px -30px #000}
+dialog::backdrop{background:#0d0c12b3;backdrop-filter:blur(4px)}
+dialog h2{font-size:40px;margin:0 0 10px}dialog label{display:flex;align-items:center;gap:12px;min-height:52px;font-weight:600;border-bottom:1px solid var(--line)}
+.close{float:right;min-height:44px;min-width:44px;border:0;border-radius:999px;background:var(--paper);font-weight:700;padding:0 16px}
+.status{min-height:3em;font-weight:600}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+@media(max-width:900px){.planner,.faqwrap{grid-template-columns:1fr}.faqwrap{gap:10px}}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+/* phone */
+@media(max-width:900px){
+ .links{display:none}.menu{display:block}
+ .links.open{display:grid;position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--ink);border-radius:24px;padding:12px}
+ .hero{padding:120px 0 50px}.hero-grid{grid-template-columns:1fr}
+ .stack{height:340px;margin-top:10px}.browser{width:74%}.b2{top:80px}.chip{font-size:12px;padding:10px 12px}.chip b{font-size:20px}
+ .trust{grid-template-columns:1fr 1fr}
+ .bento{grid-template-columns:1fr}.w2,.w3,.w4{grid-column:auto}
+ .plans,.plans.two{grid-template-columns:1fr}.plan.pop{transform:none}
+ .steps{grid-template-columns:1fr}
+ .ba{aspect-ratio:1/1}.new .nh{max-width:70%;font-size:30px}
+ section{padding:80px 0}.work{border-radius:32px;margin:0 8px}
+ .lead{font-size:18px}
+ .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex}
+ .sticky .pill{flex:1}
+ footer{padding-bottom:100px}
+}
+@media(min-width:901px){.sticky{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.swap span{opacity:0;transform:none}.swap span:first-child{opacity:1}.js .rv{opacity:1;transform:none}}
+</style><meta content="Explore Elevanta Digital’s custom websites, interactive design and business software for Indio and Coachella Valley businesses. Plan your next project today." name="description"/><link rel="canonical" href="https://elevantaweb.com/"><link rel="icon" type="image/png" sizes="64x64" href="/favicon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="Elevanta Digital"><meta property="og:url" content="https://elevantaweb.com/"><meta property="og:title" content="Web Design &amp; Software in Indio | Elevanta Digital"><meta property="og:description" content="Custom websites, interactive design and business software for Indio and Coachella Valley businesses."><script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Elevanta Digital","url":"https://elevantaweb.com/","email":"elevantadigital.business@gmail.com","areaServed":[{"@type":"City","name":"Indio"},{"@type":"Place","name":"Coachella Valley"}]}</script><script>
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
 let analyticsStarted=false;
@@ -18,6 +211,183 @@ function startAnalytics(){
  document.head.appendChild(script);
 }
 window.addEventListener('load',()=>{if('requestIdleCallback' in window)requestIdleCallback(startAnalytics,{timeout:2000});else setTimeout(startAnalytics,500);},{once:true});
-</script></head><body><a class="skip" href="#main">Skip to content</a><header><nav aria-label="Main navigation" class="wrap nav"><a class="logo" href="#main"><span aria-hidden="true" class="mark">✦</span>Elevanta Digital</a><button aria-controls="navlinks" aria-expanded="false" class="menu" type="button">Menu</button><div class="links" id="navlinks"><a href="#services">Services</a><a href="#work">Portfolio</a><a href="#pricing">Pricing</a><a href="#process">Approach</a><a href="#faq">FAQ</a><button aria-label="Start a project — navigation" class="btn ghost" data-project="" type="button">Start a project ↗</button></div></nav></header><main id="main" tabindex="-1"><section class="hero"><div class="wrap hero-content"><div class="eyebrow">Independent digital development agency · Coachella Valley, California</div><h1>Websites. Software.<br/><em>Digital solutions.</em></h1><p class="lead">We build thoughtful websites and explore custom business tools, rooted in the Coachella Valley, working with businesses everywhere. From your first website to more complex digital projects, we start with what your business needs.</p><div class="actions"><button class="btn" id="assessment-top" type="button">Get a free website check ↗</button><button aria-label="Start your project — homepage" class="btn ghost" data-project="" type="button">Start your project</button><a class="btn ghost" href="#work">Explore our work</a></div><p class="reply-note">We reply within 1 business day.</p></div></section><section class="section"><div class="wrap intro"><div><div class="eyebrow">A little different by design</div><h2>Your business has a story. Let’s make it shine.</h2></div><p>We believe a great website should feel like a warm welcome, not a complicated sales pitch. Elevanta Digital helps businesses build a strong online presence and plan better digital workflows with clear communication, purposeful design and straightforward pricing.</p></div></section><section class="section services" id="services"><div class="wrap"><div class="eyebrow">What we do</div><h2>Beautiful is just<br/>the beginning.</h2><p class="muted">Website development is our primary service. Custom software, portals, payments and automation are individually scoped projects subject to technical assessment, development and testing.</p><div class="three"><article class="service"><div class="num">01</div><h3>Website development</h3><p>Custom business and corporate websites, landing pages, portfolios and responsive multi-page designs.</p></article><article class="service"><div class="num">02</div><h3>Website redesign</h3><p>Modernize existing websites, improve navigation and make content easier to use across devices.</p></article><article class="service"><div class="num">03</div><h3>Interactive web design</h3><p>Custom galleries, animations, filters, calculators and product showcases, scoped to your project.</p></article><article class="service"><div class="num">04</div><h3>Customer management</h3><p>Explore custom CRM systems, lead trackers, customer databases and sales dashboards.</p></article><article class="service"><div class="num">05</div><h3>Customer portals</h3><p>Explore account access, personalized dashboards and protected customer records with project-specific security review.</p></article><article class="service"><div class="num">06</div><h3>Booking &amp; scheduling</h3><p>Custom appointment requests, scheduling interfaces and administrative tools, subject to assessment.</p></article><article class="service"><div class="num">07</div><h3>Payment solutions</h3><p>Integrate eligible customer-owned payment services and develop payment tracking or estimate tools. Live integrations require validation.</p></article><article class="service"><div class="num">08</div><h3>Custom business software</h3><p>Purpose-built employee dashboards, project trackers, administrative tools and browser-based applications.</p></article><article class="service"><div class="num">09</div><h3>Business workflow automation</h3><p>Scoped automation of routine administrative tasks, inquiry handling and business reporting.</p></article><article class="service"><div class="num">10</div><h3>Website maintenance</h3><p>Troubleshooting, broken link fixes, form improvements, responsive corrections and agreed technical support.</p></article><article class="service"><div class="num">11</div><h3>SEO &amp; performance</h3><p>On-page SEO foundations, mobile usability and loading-speed improvements. No ranking or traffic guarantees.</p></article></div></div></section><section class="section"><div class="wrap intro"><div><div class="eyebrow">Who we serve</div><h2>Built around your business.</h2></div><p>Home services, restaurants, retail, real estate, professional services, independent professionals, corporate businesses and other organizations. We tailor the scope to your needs, industry and budget.</p></div></section><section class="section portfolio" id="work"><div class="wrap"><div class="eyebrow">Selected concepts</div><h2>A little glimpse<br/>of what’s possible.</h2><p class="muted">Explore four fictional design concepts across our development tiers.</p><div aria-label="Filter portfolio by tier" class="filter" role="group"><button aria-pressed="true" data-filter="All" type="button">All</button><button aria-pressed="false" data-filter="Launch" type="button">Launch</button><button aria-pressed="false" data-filter="Growth" type="button">Growth</button><button aria-pressed="false" data-filter="Interactive" type="button">Interactive</button><button aria-pressed="false" data-filter="Bespoke" type="button">Bespoke</button></div><p aria-live="polite" id="filterstatus" role="status">Showing all four concepts.</p><div class="work"><article data-tier="Launch"><img alt="Apex Shield Roofing shield and roofline illustration" decoding="async" height="450" loading="lazy" src="https://elevantaweb.com/assets/concept-apex-shield-roofing.svg" style="--image-ratio:16/9" width="800"/><h3>Apex Shield Roofing</h3><p>Launch · Indio</p><p>Fast service inquiries</p><a aria-label="Explore the Apex Shield Roofing concept" class="btn ghost" href="https://elevantaweb.com/portfolio/apex-shield-roofing/">Explore the concept ↗</a></article><article data-tier="Growth"><img alt="AuraGlow Med Spa editorial treatment-room illustration" decoding="async" height="450" loading="lazy" src="https://elevantaweb.com/assets/concept-auraglow-med-spa.svg" style="--image-ratio:16/9" width="800"/><h3>AuraGlow Med Spa</h3><p>Growth · Palm Desert</p><p>Treatment filters and consultation booking</p><a aria-label="Explore the AuraGlow Med Spa concept" class="btn ghost" href="https://elevantaweb.com/portfolio/auraglow-med-spa/">Explore the concept ↗</a></article><article data-tier="Interactive"><img alt="Vanguard desert-modern kitchen illustration" decoding="async" height="450" loading="lazy" src="https://elevantaweb.com/assets/concept-vanguard-kitchen-bath.svg" style="--image-ratio:16/9" width="800"/><h3>Vanguard Kitchen &amp; Bath</h3><p>Interactive · La Quinta</p><p>Live remodel estimator and before-and-after slider</p><a aria-label="Explore the Vanguard Kitchen &amp; Bath concept" class="btn ghost" href="https://elevantaweb.com/portfolio/vanguard-kitchen-bath/">Explore the concept ↗</a></article><article data-tier="Bespoke"><img alt="Solstice modern desert residence architectural illustration" decoding="async" height="450" loading="lazy" src="https://elevantaweb.com/assets/concept-solstice-custom-homes.svg" style="--image-ratio:16/9" width="800"/><h3>Solstice Custom Homes</h3><p>Bespoke · Palm Springs / Bighorn</p><p>Interactive client workspace and project dashboard</p><a aria-label="Explore the Solstice Custom Homes concept" class="btn ghost" href="https://elevantaweb.com/portfolio/solstice-custom-homes/">Explore the concept ↗</a></article></div><p class="fine">These are fictional businesses created as design demonstrations, not client projects.</p><p><a class="btn ghost" href="/portfolio/">View the published portfolio ↗</a></p></div></section><section class="section" id="pricing"><div class="wrap"><div class="eyebrow">Transparent starting prices</div><h2>Good design.<br/>Clear expectations.</h2><p class="muted">Four levels of website and digital development. Every project starts with a conversation and written agreement.</p><div class="price-grid"><article class="price-card"><h3>Launch</h3><div class="price">$499 <small>starting at · one time</small></div><p>A clear professional web presence.</p><ul><li>One responsive webpage</li><li>Services and contact information</li><li>Click-to-call and email links</li><li>Basic on-page SEO</li><li>Two revision rounds</li></ul><button class="btn" data-project="Launch" type="button">Ask about Launch ↗</button></article><article class="price-card"><h3>Growth</h3><div class="price">$1,499 <small>starting at · one time</small></div><p>More room to showcase your business.</p><ul><li>Up to five responsive pages</li><li>Home, services, about, gallery and contact pages</li><li>Quote-request form</li><li>Basic on-page SEO</li><li>Two revision rounds</li></ul><button class="btn" data-project="Growth" type="button">Ask about Growth ↗</button></article><article class="price-card"><h3>Interactive</h3><div class="price">$3,499 <small>starting at · one time</small></div><p>A tailored, interactive website.</p><ul><li>Up to five custom pages</li><li>Click-to-open FAQs and comparison tables</li><li>Interactive galleries, filters or before-and-after</li><li>Quote or estimate form</li><li>Custom animations where appropriate</li><li>Scope and testing agreed before development</li></ul><button class="btn" data-project="Interactive" type="button">Ask about Interactive ↗</button></article><article class="price-card"><h3>Bespoke</h3><div class="price">$7,999+ <small>starting at · one time</small></div><p>Bespoke websites and business systems.</p><ul><li>One-of-a-kind design built from your brand</li><li>Six or more pages, as many as your business needs</li><li>Custom workflows and interfaces</li><li>Booking, portals or integrations assessed individually</li><li>Technical feasibility and security review</li><li>Individual scope, testing and quotation</li></ul><button class="btn" data-project="Bespoke" type="button">Ask about Bespoke ↗</button></article></div><h3>Already have a website?</h3><div class="price-grid"><article class="price-card"><h3>Website Refresh</h3><div class="price">$799 <small>starting at · one time</small></div><p>A fresh, modern look for the site you already have.</p><ul><li>Modern restyle of your existing site</li><li>Clearer, rewritten copy</li><li>Mobile-friendly, faster-loading pages</li><li>Basic on-page SEO</li><li>Two revision rounds</li></ul><button class="btn" data-project="Refresh" type="button">Ask about a Refresh ↗</button></article></div><h3>Optional ongoing support</h3><div class="price-grid"><article class="price-card"><h3>Website Care</h3><div class="price">$99 <small>/ month</small></div><p>Optional care for eligible managed websites.</p><ul><li>Basic availability checks</li><li>Minor fixes and content updates</li><li>Up to 45 minutes of edits monthly</li><li>Email support</li><li>Monthly status summary</li><li>Cancel anytime with 30 days notice</li><li>Additional work quoted separately</li></ul><button class="btn" data-project="Care" type="button">Ask about Care ↗</button></article><article class="price-card"><h3>Social Media Pack</h3><div class="price">$299 <small>/ month</small></div><p>Fresh posts for your business every month.</p><ul><li>12 posts a month for up to 2 platforms</li><li>Written captions and matching images</li><li>Monthly plan you approve before anything posts</li><li>Delivered ready to post</li><li>Cancel anytime with 30 days notice</li></ul><button class="btn" data-project="Social" type="button">Ask about Social ↗</button></article></div><p class="fine">Every project starts with a 50% deposit, with the balance due at launch, and a service agreement you sign online. Starting prices in USD, subject to scope and written agreement. Domain, paid hosting, third-party tools, transaction fees, paid testing, applicable taxes and extra features are not included. Timelines are agreed after assessment and are not guarantees. Interactive and Bespoke functionality is subject to technical feasibility and agreed scope; ongoing support is optional. Booking, online store setup and custom business tools are quoted individually.</p></div></section><section class="section process" id="planner"><div class="wrap"><div class="eyebrow">Your project, your way</div><h2>Build your vision.</h2><p>Explore a starting package and tell us what your business needs. No commitment.</p><div class="planner"><div><label for="planTier">Development tier</label><select id="planTier"><option>Launch</option><option>Growth</option><option>Interactive</option><option selected="">Bespoke</option></select><fieldset><legend>Features to discuss</legend><label><input type="checkbox" value="Booking"/> Booking &amp; scheduling</label><label><input type="checkbox" value="Customer portal"/> Customer portal</label><label><input type="checkbox" value="Payments"/> Payment integration</label><label><input type="checkbox" value="CRM"/> Customer management</label><label><input type="checkbox" value="Interactive gallery"/> Interactive gallery</label></fieldset></div><div class="estimate"><div class="eyebrow">Starting investment</div><div aria-live="polite" class="price" id="estimate">$7,999+</div><p id="planNote">Bespoke systems and individually scoped integrations.</p><p>Selected features require assessment and a written quote; they are not included automatically.</p><button class="btn" id="planRequest" type="button">Request this project ↗</button></div></div><h3>Compare development tiers</h3><div aria-label="Package comparison" class="compare" role="region" tabindex="0"><table><caption>Starting scope, subject to agreement</caption><thead><tr><th scope="col">Tier</th><th scope="col">Starting price</th><th scope="col">Typical scope</th></tr></thead><tbody><tr><th scope="row">Launch</th><td>$499</td><td>One page</td></tr><tr><th scope="row">Growth</th><td>$1,499</td><td>Up to five pages</td></tr><tr><th scope="row">Interactive</th><td>$3,499</td><td>Interactive features</td></tr><tr><th scope="row">Bespoke</th><td>$7,999+</td><td>Custom systems</td></tr></tbody></table></div></div></section><section class="section process" id="process"><div class="wrap"><div class="eyebrow">Our approach</div><h2>Easy from hello<br/>to launch.</h2><div class="steps"><div class="step"><h3>01 · Discuss</h3><p>We learn about your business and goals.</p></div><div class="step"><h3>02 · Plan &amp; build</h3><p>We agree on the scope, dependencies, costs and testing plan before building.</p></div><div class="step"><h3>03 · Review &amp; launch</h3><p>You review the work, request included revisions and approve launch after agreed checks.</p></div></div></div></section><section class="section"><div class="wrap intro"><div><div class="eyebrow">About Elevanta Digital</div><h2>Independent by choice. Personal by nature.</h2></div><p>Elevanta Digital is an independent digital development agency helping Coachella Valley businesses present their work clearly online and plan practical digital solutions.</p></div></section><section class="section services" id="faq"><div class="wrap"><div class="eyebrow">Good to know</div><h2>Clear answers.</h2><div class="faq"><div aria-label="Frequently asked questions" aria-orientation="vertical" role="tablist"><button aria-controls="answer0" aria-selected="true" id="q0" role="tab" tabindex="0" type="button">How do I pay?</button><button aria-controls="answer1" aria-selected="false" id="q1" role="tab" tabindex="-1" type="button">Do I own my website?</button><button aria-controls="answer2" aria-selected="false" id="q2" role="tab" tabindex="-1" type="button">How long does it take?</button><button aria-controls="answer3" aria-selected="false" id="q3" role="tab" tabindex="-1" type="button">What do I need to provide?</button><button aria-controls="answer4" aria-selected="false" id="q4" role="tab" tabindex="-1" type="button">What if I don&#39;t like the design?</button><button aria-controls="answer5" aria-selected="false" id="q5" role="tab" tabindex="-1" type="button">Can I update the site myself?</button><button aria-controls="answer6" aria-selected="false" id="q6" role="tab" tabindex="-1" type="button">Who pays for the domain and hosting?</button><button aria-controls="answer7" aria-selected="false" id="q7" role="tab" tabindex="-1" type="button">Do I need Website Care?</button><button aria-controls="answer8" aria-selected="false" id="q8" role="tab" tabindex="-1" type="button">Are results guaranteed?</button><button aria-controls="answer9" aria-selected="false" id="q9" role="tab" tabindex="-1" type="button">Can you build custom software?</button><button aria-controls="answer10" aria-selected="false" id="q10" role="tab" tabindex="-1" type="button">Do you only work in the Coachella Valley?</button><div hidden=""></div></div><div class="answers"><div aria-labelledby="q0" class="answer" id="answer0" role="tabpanel" tabindex="0">50% to start and 50% when your website is ready to launch. You review and sign your proposal and service agreement online before any work begins.</div><div aria-labelledby="q1" class="answer" hidden="" id="answer1" role="tabpanel" tabindex="0">Yes. Once it is paid in full, the final website design and the content made for you are yours.</div><div aria-labelledby="q2" class="answer" hidden="" id="answer2" role="tabpanel" tabindex="0">It depends on your pages and features. After a quick call, we give you a clear timeline before you commit.</div><div aria-labelledby="q3" class="answer" hidden="" id="answer3" role="tabpanel" tabindex="0">Your logo, photos and business details. We help with everything else, including structure, layout and wording.</div><div aria-labelledby="q4" class="answer" hidden="" id="answer4" role="tabpanel" tabindex="0">Two rounds of changes are included, and we work with you until it feels right within those rounds. Extra changes are always quoted before we start.</div><div aria-labelledby="q5" class="answer" hidden="" id="answer5" role="tabpanel" tabindex="0">Small text and photo updates are included with Website Care. Without it, we quote updates quickly whenever you need them.</div><div aria-labelledby="q6" class="answer" hidden="" id="answer6" role="tabpanel" tabindex="0">You do, in your own name, so you always stay in control of your website. We help you set everything up.</div><div aria-labelledby="q7" class="answer" hidden="" id="answer7" role="tabpanel" tabindex="0">No. Website Care is optional at $99 a month and you can cancel anytime with 30 days notice.</div><div aria-labelledby="q8" class="answer" hidden="" id="answer8" role="tabpanel" tabindex="0">Every business is different, so we don&#39;t promise specific rankings or sales. What we do promise: a fast, well-built website, clear communication and honest advice.</div><div aria-labelledby="q9" class="answer" hidden="" id="answer9" role="tabpanel" tabindex="0">Yes. Customer portals, booking and custom business tools are part of our Bespoke level, scoped individually after a call.</div><div aria-labelledby="q10" class="answer" hidden="" id="answer10" role="tabpanel" tabindex="0">No. We&#39;re based in the Coachella Valley and work with clients anywhere. Everything can be done online.</div></div></div></div></section><section class="section contact" id="contact"><div class="wrap"><div class="eyebrow">Let’s make something great</div><h2>Ready to build something that works for your business?</h2><p>Tell us about your business. We’ll talk through your goals and provide a written scope before any paid work begins.</p><div class="actions"><button aria-label="Start your project — contact" class="btn" data-project="" type="button">Start your project ↗</button><button class="btn ghost" id="assessment" type="button">Free website check</button><a class="btn ghost" href="mailto:elevantadigital.business@gmail.com">Email us</a></div><p><strong>We reply within 1 business day.</strong></p><p>elevantadigital.business@gmail.com</p><p class="fine">Please do not submit passwords, payment details or sensitive information.</p></div></section></main><footer><div class="wrap">© 2026 Elevanta Digital · Independent digital development · Coachella Valley, California</div></footer><dialog aria-labelledby="projectTitle" id="project"><button aria-label="Close project request" class="close" data-close="" type="button">Close</button><h2 id="projectTitle">Start your project</h2><p>Your request is sent to our form-processing provider so we can respond. Please do not include passwords, payment details or sensitive information. No payment is collected.</p><form id="inquiry" action="https://formspree.io/f/xnpdvyjr" method="POST"><input type="hidden" name="_subject" value="New Elevanta Digital project inquiry"><label>Business name<input autocomplete="organization" name="business_name" maxlength="120" required=""/></label><label>Your name<input autocomplete="name" name="contact_name" maxlength="120" required=""/></label><label>Email<input autocomplete="email" name="email" maxlength="160" required="" type="email"/></label><label>Package<select id="package" name="package_interest"><option>Not sure yet</option><option>Launch</option><option>Growth</option><option>Interactive</option><option>Bespoke</option><option>Website Refresh</option><option>Care</option><option>Social Media Pack</option></select></label><label>Project details<textarea name="project_details" maxlength="4000" required=""></textarea></label><button class="btn" type="submit">Submit project request</button><p aria-live="polite" class="status" id="formstatus" role="status"></p><p><a href="/start.html">Use the full project request form</a> or <a href="mailto:elevantadigital.business@gmail.com">email us</a>.</p></form></dialog><dialog aria-labelledby="checkTitle" id="check"><button aria-label="Close website check" class="close" data-close="" type="button">Close</button><h2 id="checkTitle">Free website check</h2><p>Check each statement that applies.</p><label><input type="checkbox"/> Visitors understand my services within five seconds.</label><label><input type="checkbox"/> My website works well on a phone.</label><label><input type="checkbox"/> My service area is clearly listed.</label><label><input type="checkbox"/> Customers can request a quote easily.</label><label><input type="checkbox"/> My contact details are easy to find.</label><button class="btn" id="score" type="button">See my results</button><p aria-live="polite" class="status" id="result" role="status"></p></dialog><script>const STUDIO_CONSULTATION='/consultation';const $=s=>document.querySelector(s);const menu=$('.menu'),links=$('#navlinks');menu.onclick=()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',open)};links.addEventListener('click',e=>{if(e.target.closest('a,button')){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus()}});document.querySelectorAll('[data-project]').forEach(b=>b.onclick=()=>{location.href=STUDIO_CONSULTATION});document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());$('#inquiry').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,button=form.querySelector('button[type=submit]'),status=$('#formstatus');if(button.disabled)return;button.disabled=true;status.textContent='Sending your request…';try{const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!res.ok)throw Error('Request failed');form.reset();status.textContent='Thank you! Your project request has been sent.';}catch(err){status.textContent='Your request could not be confirmed. Please try again or email us directly.';}finally{button.disabled=false;}};$('#assessment').onclick=()=>$('#check').showModal();$('#assessment-top').onclick=()=>$('#check').showModal();$('#score').onclick=()=>{$('#result').textContent=document.querySelectorAll('#check input:checked').length+' of 5 essentials checked. This is a self-assessment, not an automated audit.'};const tabs=[...document.querySelectorAll('[role=tab]')];function select(t){tabs.forEach(b=>{b.setAttribute('aria-selected',b===t);b.tabIndex=b===t?0:-1});tabs.forEach(b=>{document.getElementById(b.getAttribute('aria-controls')).hidden=b!==t});if(window.faqReady&&matchMedia('(max-width:760px)').matches){document.getElementById(t.getAttribute('aria-controls')).scrollIntoView({block:'nearest',behavior:'smooth'})}}tabs.forEach((t,i)=>{t.onclick=()=>{window.faqReady=true;select(t)};t.onkeydown=e=>{let n=({ArrowDown:i+1,ArrowRight:i+1,ArrowUp:i-1,ArrowLeft:i-1,Home:0,End:tabs.length-1})[e.key];if(n!==undefined){e.preventDefault();const b=tabs[(n+tabs.length)%tabs.length];select(b);b.focus()}}});
-;(()=>{const buttons=[...document.querySelectorAll('[data-filter]')],cards=[...document.querySelectorAll('[data-tier]')];buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));let n=0;cards.forEach(c=>{c.hidden=b.dataset.filter!=='All'&&c.dataset.tier!==b.dataset.filter;if(!c.hidden)n++});document.querySelector('#filterstatus').textContent='Showing '+n+' concept'+(n===1?'':'s')+'.'}));const tier=document.querySelector('#planTier'),prices={Launch:'$499',Growth:'$1,499',Interactive:'$3,499',Bespoke:'$7,999+'},notes={Launch:'One responsive webpage.',Growth:'Up to five responsive pages.',Interactive:'Tailored interactive website.',Bespoke:'Bespoke systems and individually scoped integrations.'};tier.addEventListener('change',()=>{document.querySelector('#estimate').textContent=prices[tier.value];document.querySelector('#planNote').textContent=notes[tier.value]});document.querySelector('#planRequest').addEventListener('click',()=>{document.querySelector('#package').value=tier.value;const features=[...document.querySelectorAll('#planner input:checked')].map(x=>x.value);document.querySelector('#inquiry textarea').value='Interested in '+tier.value+'. Features to discuss: '+(features.join(', ')||'To be determined')+'.';location.href=STUDIO_CONSULTATION})})();
-$('#project').addEventListener('close',()=>{if(!document.activeElement||document.activeElement===document.body){if(getComputedStyle(menu).display!=='none')menu.focus()}});</script></body></html>
+</script></head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap nav" aria-label="Main">
+ <a class="logo" href="#main"><span class="mark" aria-hidden="true">✦</span>Elevanta Digital</a>
+ <div class="links" id="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#faq">FAQ</a><button class="pill hot" type="button" data-check>Free website check</button></div>
+ <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+</nav></header>
+
+<main id="main">
+<section class="hero">
+ <div class="blob" aria-hidden="true"></div>
+ <div class="wrap hero-grid">
+  <div>
+   <span class="tag"><span class="dot" aria-hidden="true"></span>Taking new projects · Coachella Valley &amp; everywhere</span>
+   <h1>Websites that <span class="swap"><span>win customers.</span><span>build trust.</span><span>load instantly.</span></span></h1>
+   <p class="lead">Modern, lightning-fast websites for growing businesses, with clear starting prices and a written agreement before any work begins.</p>
+   <div class="cta"><button class="pill hot" type="button" data-check>Get a free website check ↗</button><button class="pill line" type="button" data-project="">Start your project</button></div>
+   <p class="note">We reply within 1 business day.</p>
+   <p class="offer"><b>Founding client offer</b><span>The first 5 clients get 2 months of Website Care free with any new website.</span></p>
+  </div>
+  <div class="stack">
+   <a class="browser b1" href="/portfolio/auraglow-med-spa/" aria-label="Open the AuraGlow Med Spa concept website"><i><b></b><b></b><b></b></i><img src="assets/shots/auraglow-med-spa.webp" alt="" width="960" height="600"></a>
+   <a class="browser b2" href="/portfolio/solstice-custom-homes/" aria-label="Open the Solstice Custom Homes concept website"><i><b></b><b></b><b></b></i><img src="assets/shots/solstice-custom-homes.webp" alt="" width="960" height="600"></a>
+   <a class="browser b3" href="/portfolio/vanguard-kitchen-bath/" aria-label="Open the Vanguard Kitchen and Bath concept website"><i><b></b><b></b><b></b></i><img src="assets/shots/vanguard-kitchen-bath.webp" alt="" width="960" height="600"></a>
+   <div class="chip c1" aria-hidden="true"><b>100</b>Speed score</div>
+   <div class="chip c2" aria-hidden="true"><b>$499</b>Websites from</div>
+  </div>
+ </div>
+ <div class="wrap trust rv">
+  <div><b>100</b><span>Our own site's Google speed score</span></div>
+  <div><b>50/50</b><span>Half to start, half at launch</span></div>
+  <div><b>2</b><span>Revision rounds included</span></div>
+  <div><b>1 day</b><span>Reply time, every business day</span></div>
+ </div>
+</section>
+
+
+
+<section id="difference" style="padding-bottom:40px">
+ <div class="wrap">
+  <div class="rv"><div class="kicker">The difference</div><h2>Drag to see<br>the <em>glow-up.</em></h2><p class="sub">Plenty of business websites still look like the left. Yours could look like the right.</p></div>
+  <div class="ba rv" style="--pos:18%">
+   <div class="side old" aria-hidden="true"><div class="ohd"><b>Smith &amp; Sons Services</b><span>Home | About Us | Services | Gallery | Contact Us</span></div><div class="oban">Welcome to our website! We have been serving the area for many years. Please call us during business hours for more information about our services.</div><div class="row"><div><b>Our Services</b><br>Residential, commercial, repairs, installation, maintenance and more. Call for pricing.</div><div><b>Hours</b><br>Mon to Fri 8 to 5<br>Closed weekends</div><div><b>News</b><br>Website last updated 2014</div></div></div>
+   <div class="side new" aria-hidden="true"><div class="nb"><span>✦ Your Business</span><span>Services · Reviews · Book</span></div><div class="nh">Loved by <em>locals.</em></div><span class="np">Book your visit ↗</span><div class="glow"></div></div>
+   <div class="handle"></div><span class="lbl l">Typical site</span><span class="lbl r">Elevanta site</span>
+   <input type="range" min="0" max="100" value="18" aria-label="Compare a typical website with an Elevanta website">
+  </div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="wrap">
+  <div class="rv"><div class="kicker">What we do</div><h2>Everything your business<br>needs <em>online.</em></h2><p class="sub">Start with a website. Add the tools that save you time as you grow.</p></div>
+  <div class="bento">
+   <article class="card dark w4 rv"><div class="ico">✦</div><h3>Websites that sell</h3><p>Custom business websites, landing pages and multi-page sites, designed around how your customers decide.</p><div class="ring"></div></article>
+   <article class="card grad w2 rv"><div class="ico">↻</div><h3>Redesigns</h3><p>Turn an old site into a modern, fast one.</p></article>
+   <article class="card w2 rv"><div class="ico">◎</div><h3>Interactive</h3><p>Galleries, filters, calculators and before-and-after sliders.</p></article>
+   <article class="card w2 rv"><div class="ico">▦</div><h3>Business tools</h3><p>Booking, portals, CRMs and dashboards, scoped to your needs.</p></article>
+   <article class="card w2 rv"><div class="ico">✎</div><h3>Social media</h3><p>12 ready-to-post posts a month, approved by you.</p></article>
+   <article class="card w3 rv"><div class="ico">⚡</div><h3>Speed &amp; SEO</h3><p>Fast pages and on-page SEO foundations. No ranking guarantees, just solid work.</p></article>
+   <article class="card w3 rv"><div class="ico">♡</div><h3>Website care</h3><p>Monthly checks, fixes and up to 45 minutes of edits for $99/month.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="work" id="work">
+ <div class="wrap">
+  <div class="rv"><div class="kicker">Selected concepts</div><h2>See what's<br>possible.</h2><p class="sub">Four design concepts, one for each website tier. Swipe to explore.</p></div>
+  <div class="rail">
+   <a class="shot" href="/portfolio/apex-shield-roofing/"><div class="browser"><i><b></b><b></b><b></b></i><img src="assets/shots/apex-shield-roofing.webp" alt="Apex Shield Roofing concept" width="960" height="600" decoding="async"></div><h3>Apex Shield Roofing</h3><p>Fast service inquiries</p><span class="badge">Launch</span></a>
+   <a class="shot" href="/portfolio/auraglow-med-spa/"><div class="browser"><i><b></b><b></b><b></b></i><img src="assets/shots/auraglow-med-spa.webp" alt="AuraGlow Med Spa concept" width="960" height="600" loading="lazy" decoding="async"></div><h3>AuraGlow Med Spa</h3><p>Treatment pages and consultation requests</p><span class="badge">Growth</span></a>
+   <a class="shot" href="/portfolio/vanguard-kitchen-bath/"><div class="browser"><i><b></b><b></b><b></b></i><img src="assets/shots/vanguard-kitchen-bath.webp" alt="Vanguard Kitchen and Bath concept" width="960" height="600" loading="lazy" decoding="async"></div><h3>Vanguard Kitchen &amp; Bath</h3><p>Live remodel estimator and before-and-after slider</p><span class="badge">Interactive</span></a>
+   <a class="shot" href="/portfolio/solstice-custom-homes/"><div class="browser"><i><b></b><b></b><b></b></i><img src="assets/shots/solstice-custom-homes.webp" alt="Solstice Custom Homes concept" width="960" height="600" loading="lazy" decoding="async"></div><h3>Solstice Custom Homes</h3><p>Client workspace and project dashboard</p><span class="badge">Bespoke</span></a>
+  </div>
+  <p class="fine">These are fictional businesses created as design demonstrations, not client projects.</p>
+ </div>
+</section>
+
+<section id="pricing">
+ <div class="wrap">
+  <div class="rv"><div class="kicker">Simple pricing</div><h2>Clear prices.<br><em>No surprises.</em></h2><p class="sub">Starting prices for every stage. Every project begins with a free conversation and a written agreement.</p></div>
+  <p class="offer big rv"><b>Founding client offer</b><span>The first 5 clients get 2 months of Website Care free ($198 value) with any new website.</span></p>
+  <div class="tabs" role="tablist" aria-label="Pricing type">
+   <button role="tab" aria-selected="true" aria-controls="p-new" id="t-new">New website</button>
+   <button role="tab" aria-selected="false" aria-controls="p-have" id="t-have">I have a website</button>
+   <button role="tab" aria-selected="false" aria-controls="p-month" id="t-month">Monthly</button>
+  </div>
+  <div class="plans" id="p-new" role="tabpanel" aria-labelledby="t-new">
+   <article class="plan"><h3>Launch</h3><div class="price">$499</div><small>starting at · one time</small><p>A clear, professional one-page site.</p><ul><li>One responsive page</li><li>Services and contact info</li><li>Click-to-call and email links</li><li>Basic on-page SEO</li><li>Two revision rounds</li></ul><button class="pill line" type="button" data-project="">Ask about Launch ↗</button></article>
+   <article class="plan pop"><span class="flag">Best value</span><h3>Growth</h3><div class="price">$1,499</div><small>starting at · one time</small><p>More room to show off your business.</p><ul><li>Up to five pages</li><li>Home, services, about, gallery, contact</li><li>Quote-request form</li><li>Basic on-page SEO</li><li>Two revision rounds</li></ul><button class="pill hot" type="button" data-project="">Ask about Growth ↗</button></article>
+   <article class="plan"><h3>Interactive</h3><div class="price">$3,499</div><small>starting at · one time</small><p>A tailored site that does more.</p><ul><li>Up to five custom pages</li><li>Galleries, filters or before-and-after</li><li>Quote or estimate form</li><li>Custom animations</li><li>Scope and testing agreed first</li></ul><button class="pill line" type="button" data-project="">Ask about Interactive ↗</button></article>
+   <article class="plan"><h3>Bespoke</h3><div class="price">$7,999+</div><small>starting at · one time</small><p>One-of-a-kind sites and systems.</p><ul><li>Design built from your brand</li><li>Six or more pages</li><li>Custom workflows</li><li>Booking, portals or integrations</li><li>Security review</li></ul><button class="pill line" type="button" data-project="">Ask about Bespoke ↗</button></article>
+  </div>
+  <div class="plans two" id="p-have" role="tabpanel" aria-labelledby="t-have" hidden>
+   <article class="plan pop"><h3>Website Refresh</h3><div class="price">$799</div><small>starting at · one time</small><p>A fresh, modern look for the site you already have.</p><ul><li>Modern restyle of your site</li><li>Clearer, rewritten copy</li><li>Mobile-friendly, faster pages</li><li>Basic on-page SEO</li><li>Two revision rounds</li></ul><button class="pill hot" type="button" data-project="">Ask about a Refresh ↗</button></article>
+   <article class="plan"><h3>Free website check</h3><div class="price">$0</div><small>no obligation</small><p>Not sure what you need? We'll look at your current site and tell you honestly.</p><ul><li>Speed and phone check</li><li>Clear list of what to fix</li><li>Written reply in 1 business day</li></ul><button class="pill line" type="button" data-check>Get my free check</button></article>
+  </div>
+  <div class="plans two" id="p-month" role="tabpanel" aria-labelledby="t-month" hidden>
+   <article class="plan"><h3>Website Care</h3><div class="price">$99</div><small>per month</small><p>Keep your site healthy and up to date.</p><ul><li>Availability checks</li><li>Minor fixes and updates</li><li>Up to 45 minutes of edits monthly</li><li>Monthly status summary</li><li>Cancel anytime, 30 days notice</li></ul><button class="pill line" type="button" data-project="">Ask about Care ↗</button></article>
+   <article class="plan pop"><h3>Social Media Pack</h3><div class="price">$299</div><small>per month</small><p>Fresh posts for your business every month.</p><ul><li>12 posts a month, up to 2 platforms</li><li>Captions and matching images</li><li>You approve before anything posts</li><li>Delivered ready to post</li><li>Cancel anytime, 30 days notice</li></ul><button class="pill hot" type="button" data-project="">Ask about Social ↗</button></article>
+  </div>
+  <p class="terms">Every project starts with a 50% deposit, with the balance due at launch, and a service agreement you sign online. Starting prices in USD, subject to scope and written agreement. Domain, paid hosting, third-party tools, transaction fees, paid testing, applicable taxes and extra features are not included. Timelines are agreed after assessment and are not guarantees. Interactive and Bespoke functionality is subject to technical feasibility and agreed scope; ongoing support is optional. Booking, online store setup and custom business tools are quoted individually. Founding client offer: the first 5 clients who sign a new website project receive their first 2 months of Website Care free; the offer ends once 5 spots are filled and has no cash value.</p>
+ </div>
+</section>
+
+<section id="process" style="padding-top:20px">
+ <div class="wrap">
+  <div class="rv"><div class="kicker">How it works</div><h2>Hello to launch<br>in <em>three steps.</em></h2></div>
+  <div class="steps">
+   <div class="step rv"><h3>Talk</h3><p>We learn about your business, your customers and your goals. Free, no pressure.</p></div>
+   <div class="step rv"><h3>Plan &amp; build</h3><p>You get a written scope and price, sign online, and we start building.</p></div>
+   <div class="step rv"><h3>Review &amp; launch</h3><p>You review, request your included revisions and approve launch.</p></div>
+  </div>
+ </div>
+</section>
+
+
+<section id="planner" style="padding-top:20px">
+ <div class="wrap">
+  <div class="rv"><div class="kicker">Plan your project</div><h2>Build your <em>vision.</em></h2><p class="sub">Pick a starting level and the features you're thinking about. No commitment.</p></div>
+  <div class="planner rv">
+   <div class="pbox"><label for="planTier">Website level</label><select id="planTier"><option>Launch</option><option selected>Growth</option><option>Interactive</option><option>Bespoke</option></select>
+    <fieldset><legend>Features to discuss</legend><label><input type="checkbox" value="Booking"> Booking &amp; scheduling</label><label><input type="checkbox" value="Customer portal"> Customer portal</label><label><input type="checkbox" value="Payments"> Payment integration</label><label><input type="checkbox" value="CRM"> Customer management</label><label><input type="checkbox" value="Interactive gallery"> Interactive gallery</label></fieldset></div>
+   <div class="pbox dark"><div class="kicker" style="color:var(--sun)">Starting investment</div><div class="est" id="estimate" aria-live="polite">$1,499</div><p id="planNote">Up to five responsive pages.</p><p class="small">Selected features need a quick assessment and a written quote. They aren't included automatically.</p><button class="pill hot" id="planRequest" type="button">Request this project ↗</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+ <div class="wrap faqwrap">
+  <div class="rv"><div class="kicker">Good to know</div><h2>Clear<br><em>answers.</em></h2><p class="sub">Still wondering about something? Email us any time.</p></div>
+  <div><details class="qa rv" open><summary>How do I pay?</summary><p>50% to start and 50% when your website is ready to launch. You review and sign your proposal and service agreement online before any work begins.</p></details><details class="qa rv"><summary>Do I own my website?</summary><p>Yes. Once it is paid in full, the final website design and the content made for you are yours.</p></details><details class="qa rv"><summary>How long does it take?</summary><p>It depends on your pages and features. After a quick call, we give you a clear timeline before you commit.</p></details><details class="qa rv"><summary>What do I need to provide?</summary><p>Your logo, photos and business details. We help with everything else, including structure, layout and wording.</p></details><details class="qa rv"><summary>What if I don&#39;t like the design?</summary><p>Two rounds of changes are included, and we work with you until it feels right within those rounds. Extra changes are always quoted before we start.</p></details><details class="qa rv"><summary>Can I update the site myself?</summary><p>Small text and photo updates are included with Website Care. Without it, we quote updates quickly whenever you need them.</p></details><details class="qa rv"><summary>Who pays for the domain and hosting?</summary><p>You do, in your own name, so you always stay in control of your website. We help you set everything up.</p></details><details class="qa rv"><summary>Do I need Website Care?</summary><p>No. Website Care is optional at $99 a month and you can cancel anytime with 30 days notice.</p></details><details class="qa rv"><summary>Are results guaranteed?</summary><p>Every business is different, so we don&#39;t promise specific rankings or sales. What we do promise: a fast, well-built website, clear communication and honest advice.</p></details><details class="qa rv"><summary>Can you build custom software?</summary><p>Yes. Customer portals, booking and custom business tools are part of our Bespoke level, scoped individually after a call.</p></details><details class="qa rv"><summary>Do you only work in the Coachella Valley?</summary><p>No. We&#39;re based in the Coachella Valley and work with clients anywhere. Everything can be done online.</p></details></div>
+ </div>
+</section>
+
+<!-- Reviews: turn on (remove "hidden") once there are 2 to 3 real client reviews. Never add made-up reviews. -->
+<section id="reviews" hidden>
+ <div class="wrap"><div class="kicker">Kind words</div><h2>What clients <em>say.</em></h2><div class="reviews"></div></div>
+</section>
+
+<section class="final" id="start">
+ <div class="wrap"><div class="box rv">
+  <div class="kicker" style="color:var(--sun)">Let's build it</div>
+  <h2>Ready for a website<br>that works for you?</h2>
+  <p>Tell us about your business. We'll talk through your goals and send a written scope before any paid work begins.</p>
+  <div class="cta"><button class="pill hot" type="button" data-check>Get a free website check ↗</button><button class="pill line" type="button" data-project="">Start your project</button><a class="pill line" href="mailto:elevantadigital.business@gmail.com">Email us</a></div><p class="small">We reply within 1 business day · <a href="/start.html">Full project request form</a><br>elevantadigital.business@gmail.com · Please do not send passwords, payment details or sensitive information.</p>
+ </div></div>
+</section>
+</main>
+
+<div class="sticky"><button class="pill hot" type="button" data-check>Get a free website check ↗</button></div>
+<dialog aria-labelledby="checkTitle" id="check"><button aria-label="Close website check" class="close" data-close type="button">Close</button><h2 id="checkTitle">Free website check</h2><p>Tick each statement that's true for your current website.</p><label><input type="checkbox"> Visitors understand my services within five seconds.</label><label><input type="checkbox"> My website works well on a phone.</label><label><input type="checkbox"> My service area is clearly listed.</label><label><input type="checkbox"> Customers can request a quote easily.</label><label><input type="checkbox"> My contact details are easy to find.</label><p style="margin-top:20px"><button class="pill hot" id="score" type="button">See my results</button></p><p aria-live="polite" class="status" id="result" role="status"></p></dialog>
+<footer><div class="wrap"><span>© 2026 Elevanta Digital · Independent digital development · Coachella Valley, California</span><span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></span></div></footer>
+
+<script>
+(function(){
+var m=document.querySelector('.menu'),l=document.getElementById('links');
+m.addEventListener('click',function(){var o=l.classList.toggle('open');m.setAttribute('aria-expanded',o)});
+l.addEventListener('click',function(e){if(e.target.tagName==='A'){l.classList.remove('open');m.setAttribute('aria-expanded','false')}});
+var STUDIO_CONSULTATION='/consultation';
+document.querySelectorAll('[data-project]').forEach(function(b){b.addEventListener('click',function(){location.href=STUDIO_CONSULTATION})});
+var chk=document.getElementById('check');
+document.querySelectorAll('[data-check]').forEach(function(b){b.addEventListener('click',function(){chk.showModal()})});
+document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){b.closest('dialog').close()})});
+document.getElementById('score').addEventListener('click',function(){var n=chk.querySelectorAll('input:checked').length;document.getElementById('result').textContent=n+' of 5 essentials checked. '+(n<5?'There is room to grow. Start a project and we will show you how.':'Great foundation! We can still help it load faster and win more customers.')+' This is a self-assessment, not an automated audit.'});
+var tier=document.getElementById('planTier'),prices={Launch:'$499',Growth:'$1,499',Interactive:'$3,499',Bespoke:'$7,999+'},notes={Launch:'One responsive webpage.',Growth:'Up to five responsive pages.',Interactive:'Tailored interactive website.',Bespoke:'Bespoke systems and individually scoped integrations.'};
+tier.addEventListener('change',function(){document.getElementById('estimate').textContent=prices[tier.value];document.getElementById('planNote').textContent=notes[tier.value]});
+document.getElementById('planRequest').addEventListener('click',function(){location.href=STUDIO_CONSULTATION});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&l.classList.contains('open')){l.classList.remove('open');m.setAttribute('aria-expanded','false');m.focus()}});
+var tabs=document.querySelectorAll('[role=tab]');
+tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===t);document.getElementById(x.getAttribute('aria-controls')).hidden=x!==t})})});
+var ba=document.querySelector('.ba');if(ba){var r=ba.querySelector('input');r.addEventListener('input',function(){ba.style.setProperty('--pos',r.value+'%')})}
+var rv=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});rv.forEach(function(el){io.observe(el)})}else rv.forEach(function(el){el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
