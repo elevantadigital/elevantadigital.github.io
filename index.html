@@ -56,9 +56,9 @@ h1{font-size:clamp(54px,8.6vw,128px);margin:22px 0 22px}
 .chip b{display:block;font-size:26px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .c1{right:2%;top:0}.c2{left:-2%;bottom:60px;background:#fff;color:var(--ink)}
 /* ticker */
-.ticker{background:var(--ink);color:#fff;overflow:hidden;padding:20px 0;transform:rotate(-1.2deg) scaleX(1.04);margin:10px 0}
+.ticker{background:#fff;color:var(--ink);overflow:hidden;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:10px 0}
 .track{display:flex;gap:40px;width:max-content;animation:tick 32s linear infinite;font:800 clamp(22px,3vw,34px)/1 "SF Pro Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.03em;white-space:nowrap}
-.track span:nth-child(even){color:var(--sun)}
+.track span:nth-child(even){background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes tick{to{transform:translateX(-50%)}}
 /* sections */
 section{padding:110px 0}
