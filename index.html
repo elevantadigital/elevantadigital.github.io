@@ -110,6 +110,9 @@ h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;back
 .flag{align-self:flex-start;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--grad);color:#fff;margin-bottom:10px}
 .plans.two{grid-template-columns:repeat(2,minmax(0,420px))}
 .terms{font-size:13px;color:var(--dim);margin-top:26px;max-width:900px}
+.own-line{display:flex;align-items:flex-start;gap:12px;margin:16px 0 0;font-size:16px;max-width:620px}.own-line:before{margin-top:8px}.own-line:before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 4px #16a34a26}
+.plan .pay{margin:6px 0 0;font-size:14px;font-weight:700;color:#15803d}
+footer .areas-foot{margin-top:10px;display:block;line-height:2}footer .areas-foot a{color:inherit}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;counter-reset:s}
 .step{background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px}
@@ -295,7 +298,7 @@ window.addEventListener('load',()=>{if('requestIdleCallback' in window)requestId
 
 <section id="pricing">
  <div class="wrap">
-  <div class="rv"><div class="kicker">Simple pricing</div><h2>Clear prices.<br><em>No surprises.</em></h2><p class="sub">Starting prices for every stage. Every project begins with a free conversation and a written agreement.</p></div>
+  <div class="rv"><div class="kicker">Simple pricing</div><h2>Clear prices.<br><em>No surprises.</em></h2><p class="sub">Starting prices for every stage. Every project begins with a free conversation and a written agreement.</p><p class="own-line"><span><b>You own your website.</b> No forever subscription. Once it’s paid off, it’s yours.</span></p></div>
   <p class="offer big rv"><b>Founding client offer</b><span>The first 5 clients get 2 months of Website Care free ($198 value) with any new website.</span></p>
   <div class="tabs" role="tablist" aria-label="Pricing type">
    <button role="tab" aria-selected="true" aria-controls="p-new" id="t-new">New website</button>
@@ -304,7 +307,7 @@ window.addEventListener('load',()=>{if('requestIdleCallback' in window)requestId
   </div>
   <div class="plans" id="p-new" role="tabpanel" aria-labelledby="t-new">
    <article class="plan"><h3>Launch</h3><div class="price">$499</div><small>starting at · one time</small><p>A clear, professional one-page site.</p><ul><li>One responsive page</li><li>Services and contact info</li><li>Click-to-call and email links</li><li>Basic on-page SEO</li><li>Two revision rounds</li></ul><button class="pill line" type="button" data-project="">Ask about Launch ↗</button></article>
-   <article class="plan pop"><span class="flag">Best value</span><h3>Growth</h3><div class="price">$1,499</div><small>starting at · one time</small><p>More room to show off your business.</p><ul><li>Up to five pages</li><li>Home, services, about, gallery, contact</li><li>Quote-request form</li><li>Basic on-page SEO</li><li>Two revision rounds</li></ul><button class="pill hot" type="button" data-project="">Ask about Growth ↗</button></article>
+   <article class="plan pop"><span class="flag">Best value</span><h3>Growth</h3><div class="price">$1,499</div><small>starting at · one time</small><p class="pay">or 3 monthly payments, no interest</p><p>More room to show off your business.</p><ul><li>Up to five pages</li><li>Home, services, about, gallery, contact</li><li>Quote-request form</li><li>Basic on-page SEO</li><li>Two revision rounds</li></ul><button class="pill hot" type="button" data-project="">Ask about Growth ↗</button></article>
    <article class="plan"><h3>Interactive</h3><div class="price">$3,499</div><small>starting at · one time</small><p>A tailored site that does more.</p><ul><li>Up to five custom pages</li><li>Galleries, filters or before-and-after</li><li>Quote or estimate form</li><li>Custom animations</li><li>Scope and testing agreed first</li></ul><button class="pill line" type="button" data-project="">Ask about Interactive ↗</button></article>
    <article class="plan"><h3>Bespoke</h3><div class="price">$7,999+</div><small>starting at · one time</small><p>One-of-a-kind sites and systems.</p><ul><li>Design built from your brand</li><li>Six or more pages</li><li>Custom workflows</li><li>Booking, portals or integrations</li><li>Security review</li></ul><button class="pill line" type="button" data-project="">Ask about Bespoke ↗</button></article>
   </div>
@@ -316,7 +319,7 @@ window.addEventListener('load',()=>{if('requestIdleCallback' in window)requestId
    <article class="plan"><h3>Website Care</h3><div class="price">$99</div><small>per month</small><p>Keep your site healthy and up to date.</p><ul><li>Availability checks</li><li>Minor fixes and updates</li><li>Up to 45 minutes of edits monthly</li><li>Monthly status summary</li><li>Cancel anytime, 30 days notice</li></ul><button class="pill line" type="button" data-project="">Ask about Care ↗</button></article>
    <article class="plan pop"><h3>Social Media Pack</h3><div class="price">$299</div><small>per month</small><p>Fresh posts for your business every month.</p><ul><li>12 posts a month, up to 2 platforms</li><li>Captions and matching images</li><li>You approve before anything posts</li><li>Delivered ready to post</li><li>Cancel anytime, 30 days notice</li></ul><button class="pill hot" type="button" data-project="">Ask about Social ↗</button></article>
   </div>
-  <p class="terms">Every project starts with a 50% deposit, with the balance due at launch, and a service agreement you sign online. Starting prices in USD, subject to scope and written agreement. Domain, paid hosting, third-party tools, transaction fees, paid testing, applicable taxes and extra features are not included. Timelines are agreed after assessment and are not guarantees. Interactive and Bespoke functionality is subject to technical feasibility and agreed scope; ongoing support is optional. Booking, online store setup and custom business tools are quoted individually. Founding client offer: the first 5 clients who sign a new website project receive their first 2 months of Website Care free; the offer ends once 5 spots are filled and has no cash value.</p>
+  <p class="terms">Every project starts with a 50% deposit, with the balance due at launch, and a service agreement you sign online. Starting prices in USD, subject to scope and written agreement. Domain, paid hosting, third-party tools, transaction fees, paid testing, applicable taxes and extra features are not included. Timelines are agreed after assessment and are not guarantees. Interactive and Bespoke functionality is subject to technical feasibility and agreed scope; ongoing support is optional. Booking, online store setup and custom business tools are quoted individually. Growth websites can instead be paid in 3 equal monthly payments with no interest; you own the finished website once it is paid in full. Founding client offer: the first 5 clients who sign a new website project receive their first 2 months of Website Care free; the offer ends once 5 spots are filled and has no cash value.</p>
  </div>
 </section>
 
@@ -367,7 +370,7 @@ window.addEventListener('load',()=>{if('requestIdleCallback' in window)requestId
 
 <div class="sticky"><button class="pill hot" type="button" data-check>Get a free website check ↗</button></div>
 <dialog aria-labelledby="checkTitle" id="check"><button aria-label="Close website check" class="close" data-close type="button">Close</button><h2 id="checkTitle">Free website check</h2><p>Tick each statement that's true for your current website.</p><label><input type="checkbox"> Visitors understand my services within five seconds.</label><label><input type="checkbox"> My website works well on a phone.</label><label><input type="checkbox"> My service area is clearly listed.</label><label><input type="checkbox"> Customers can request a quote easily.</label><label><input type="checkbox"> My contact details are easy to find.</label><p style="margin-top:20px"><button class="pill hot" id="score" type="button">See my results</button></p><p aria-live="polite" class="status" id="result" role="status"></p></dialog>
-<footer><div class="wrap"><span>© 2026 Elevanta Digital · Independent digital development · Coachella Valley, California</span><span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Elevanta Digital · Independent digital development · Coachella Valley, California</span><span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></span></div><div class="wrap areas-foot">Web design in <a href="/web-design/palm-springs/">Palm Springs</a> · <a href="/web-design/palm-desert/">Palm Desert</a> · <a href="/web-design/la-quinta/">La Quinta</a> · <a href="/web-design/indio/">Indio</a> · <a href="/web-design/cathedral-city/">Cathedral City</a> · <a href="/web-design/rancho-mirage/">Rancho Mirage</a></div></footer>
 
 <script>
 (function(){
@@ -377,7 +380,7 @@ l.addEventListener('click',function(e){if(e.target.tagName==='A'){l.classList.re
 var STUDIO_CONSULTATION='/consultation';
 document.querySelectorAll('[data-project]').forEach(function(b){b.addEventListener('click',function(){location.href=STUDIO_CONSULTATION})});
 var chk=document.getElementById('check');
-document.querySelectorAll('[data-check]').forEach(function(b){b.addEventListener('click',function(){chk.showModal()})});
+document.querySelectorAll('[data-check]').forEach(function(b){b.addEventListener('click',function(){chk.showModal()})});if(location.hash==='#check'&&chk.showModal)chk.showModal();
 document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){b.closest('dialog').close()})});
 document.getElementById('score').addEventListener('click',function(){var n=chk.querySelectorAll('input:checked').length;document.getElementById('result').textContent=n+' of 5 essentials checked. '+(n<5?'There is room to grow. Start a project and we will show you how.':'Great foundation! We can still help it load faster and win more customers.')+' This is a self-assessment, not an automated audit.'});
 var tier=document.getElementById('planTier'),prices={Launch:'$499',Growth:'$1,499',Interactive:'$3,499',Bespoke:'$7,999+'},notes={Launch:'One responsive webpage.',Growth:'Up to five responsive pages.',Interactive:'Tailored interactive website.',Bespoke:'Bespoke systems and individually scoped integrations.'};
