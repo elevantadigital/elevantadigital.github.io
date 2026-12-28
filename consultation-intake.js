@@ -40,6 +40,8 @@ form.onsubmit=async event=>{
     const result=await response.json();
     if(!response.ok)throw Error(result.user_message||result.error||'Your request could not be saved.');
     form.hidden=true;
+    // Counts one request in Google Analytics. Nothing the visitor typed is included.
+    window.gtag?.('event','generate_lead');
     say(result.booking?'Request received. Choose a time below and use the same email when booking.':'Request received. Elevanta Digital will review your project details.');
     if(result.booking){booking.href=result.booking;booking.hidden=false;booking.focus();}
   }catch(error){
