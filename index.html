@@ -370,7 +370,7 @@ window.addEventListener('load',()=>{if('requestIdleCallback' in window)requestId
 
 <div class="sticky"><button class="pill hot" type="button" data-check>Get a free website check ↗</button></div>
 <dialog aria-labelledby="checkTitle" id="check"><button aria-label="Close website check" class="close" data-close type="button">Close</button><h2 id="checkTitle">Free website check</h2><p>Tick each statement that's true for your current website.</p><label><input type="checkbox"> Visitors understand my services within five seconds.</label><label><input type="checkbox"> My website works well on a phone.</label><label><input type="checkbox"> My service area is clearly listed.</label><label><input type="checkbox"> Customers can request a quote easily.</label><label><input type="checkbox"> My contact details are easy to find.</label><p style="margin-top:20px"><button class="pill hot" id="score" type="button">See my results</button></p><p aria-live="polite" class="status" id="result" role="status"></p></dialog>
-<footer><div class="wrap"><span>© 2026 Elevanta Digital · Independent digital development · Coachella Valley, California</span><span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></span></div><div class="wrap areas-foot"><span>Web design in</span><a href="/web-design/palm-springs/">Palm Springs</a><a href="/web-design/palm-desert/">Palm Desert</a><a href="/web-design/la-quinta/">La Quinta</a><a href="/web-design/indio/">Indio</a><a href="/web-design/cathedral-city/">Cathedral City</a><a href="/web-design/rancho-mirage/">Rancho Mirage</a></div></footer>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Elevanta Digital · Independent digital development · Coachella Valley, California</span><span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></span></div><div class="wrap areas-foot"><span>Web design in</span><a href="/web-design/palm-springs/">Palm Springs</a><a href="/web-design/palm-desert/">Palm Desert</a><a href="/web-design/la-quinta/">La Quinta</a><a href="/web-design/indio/">Indio</a><a href="/web-design/cathedral-city/">Cathedral City</a><a href="/web-design/rancho-mirage/">Rancho Mirage</a></div></footer>
 
 <script>
 (function(){
@@ -394,5 +394,5 @@ var rv=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});rv.forEach(function(el){io.observe(el)})}else rv.forEach(function(el){el.classList.add('in')});
 })();
 </script>
-</body>
+<script>for(const y of document.querySelectorAll("[data-year]"))y.textContent=Math.max(2026,new Date().getFullYear())</script></body>
 </html>
