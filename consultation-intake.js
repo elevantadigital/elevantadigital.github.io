@@ -4,6 +4,8 @@ const form=document.getElementById('intake'), status=document.getElementById('st
 const button=form.querySelector('button'), booking=document.getElementById('book');
 let token='', widget;
 const say=text=>{status.textContent=text;};
+// When something goes wrong, a visitor always gets another way to reach us.
+const sayEmail=text=>{const a=document.createElement('a');a.href='mailto:hello@elevantaweb.com';a.textContent='hello@elevantaweb.com';status.replaceChildren(text+' ',a,'.');};
 async function start(){
   // Load the security check and the Studio settings at the same time, while the visitor types.
   const turnstileReady=new Promise((resolve,reject)=>{
@@ -11,7 +13,7 @@ async function start(){
     script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
     script.async=true;
     script.onload=resolve;
-    script.onerror=()=>reject(Error('Verification could not load. Please reload the page.'));
+    script.onerror=()=>reject(Error('Verification could not load.'));
     document.head.append(script);
   });
   const configReady=fetch(STUDIO+'/api/consultation-intake',{cache:'no-store'}).then(r=>r.json());
@@ -21,7 +23,7 @@ async function start(){
     sitekey:config.sitekey,action:'consultation',
     callback:value=>{token=value;button.disabled=false;say('');},
     'expired-callback':()=>{token='';button.disabled=true;},
-    'error-callback':()=>{token='';button.disabled=true;say('Reload the page to retry verification.');}
+    'error-callback':()=>{token='';button.disabled=true;sayEmail('The security check did not finish. Reload the page to try again, or email us at');}
   });
   if(!token)say('');
 }
@@ -45,9 +47,10 @@ form.onsubmit=async event=>{
     say(result.booking?'Request received. Choose a time below and use the same email when booking.':'Request received. Elevanta Digital will review your project details.');
     if(result.booking){booking.href=result.booking;booking.hidden=false;booking.focus();}
   }catch(error){
-    say(error.message);
+    if(error.name==='TypeError'||error.name==='TimeoutError'||error.name==='SyntaxError')sayEmail('That did not go through. Please try again in a minute, or email us at');
+    else say(error.message);
     token='';
     globalThis.turnstile.reset(widget);
   }
 };
-start().catch(error=>say(error.message));
+start().catch(()=>sayEmail('This form could not load right now. Reload the page to try again, or email us at'));
