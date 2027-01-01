@@ -120,7 +120,7 @@ footer .wrap.areas-foot{display:flex;flex-wrap:wrap;justify-content:flex-start;a
 .step:before{counter-increment:s;content:'0' counter(s);font:800 64px/1 "SF Pro Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.05em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .step h3{font-size:26px;margin:16px 0 8px}.step p{color:var(--dim);margin:0}
 /* final */
-.final{padding:40px 0 110px}
+.final{padding:0 0 56px}
 .final .box{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:44px;padding:clamp(40px,7vw,90px);text-align:center}
 .final .box:before{content:'';position:absolute;inset:auto -10% -60% -10%;height:120%;background:radial-gradient(closest-side,#ff4f1f88,#6b4dff44,transparent);filter:blur(30px);animation:drift 14s ease-in-out infinite alternate}
 .final .box>*{position:relative}
@@ -198,7 +198,7 @@ dialog h2{font-size:40px;margin:0 0 10px}dialog label{display:flex;align-items:c
  .lead{font-size:18px}
  .sticky{position:fixed;right:14px;bottom:14px;z-index:40;display:flex;transition:opacity .25s,transform .25s}.sticky.away{opacity:0;transform:translateY(20px);pointer-events:none}
  .sticky .pill{min-height:46px;padding:0 18px;font-size:15px}
- footer{padding-bottom:100px}
+ #faq{padding-bottom:52px}.final{padding-bottom:22px}footer{padding:14px 0 calc(28px + env(safe-area-inset-bottom))}
 }
 @media(min-width:901px){.sticky{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.swap span{opacity:0;transform:none}.swap span:first-child{opacity:1}.js .rv{opacity:1;transform:none}}
