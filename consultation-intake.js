@@ -2,7 +2,7 @@
 const STUDIO='https://elevanta-private-studio.elevantadigital-business.workers.dev';
 const form=document.getElementById('intake'), status=document.getElementById('status');
 const button=form.querySelector('button'), booking=document.getElementById('book');
-let token='', widget;
+let token='', widget, wait;
 const say=text=>{status.textContent=text;};
 // When something goes wrong, a visitor always gets another way to reach us.
 const sayEmail=text=>{const a=document.createElement('a');a.href='mailto:hello@elevantaweb.com';a.textContent='hello@elevantaweb.com';status.replaceChildren(text+' ',a,'.');};
@@ -19,13 +19,17 @@ async function start(){
   const configReady=fetch(STUDIO+'/api/consultation-intake',{cache:'no-store'}).then(r=>r.json());
   const [config]=await Promise.all([configReady,turnstileReady]);
   if(!config.ready){form.hidden=true;throw Error('The consultation form is temporarily unavailable. Please email hello@elevantaweb.com.');}
+  // The button waits for the security check. Say so, and offer email if it takes long.
+  const slow=()=>{clearTimeout(wait);wait=setTimeout(()=>{if(!token)sayEmail('The security check is taking longer than usual. Give it a moment, reload the page, or email us at');},12000);};
   widget=globalThis.turnstile.render('#challenge',{
     sitekey:config.sitekey,action:'consultation',
-    callback:value=>{token=value;button.disabled=false;say('');},
-    'expired-callback':()=>{token='';button.disabled=true;},
-    'error-callback':()=>{token='';button.disabled=true;sayEmail('The security check did not finish. Reload the page to try again, or email us at');}
+    callback:value=>{clearTimeout(wait);token=value;button.disabled=false;say('');},
+    'before-interactive-callback':()=>{clearTimeout(wait);say('One quick check above, then you can continue.');},
+    'after-interactive-callback':()=>{if(!token)slow();},
+    'expired-callback':()=>{token='';button.disabled=true;say('Refreshing the security check…');slow();},
+    'error-callback':()=>{clearTimeout(wait);token='';button.disabled=true;sayEmail('The security check did not finish. Reload the page to try again, or email us at');}
   });
-  if(!token)say('');
+  if(!token)slow();
 }
 form.onsubmit=async event=>{
   event.preventDefault();
